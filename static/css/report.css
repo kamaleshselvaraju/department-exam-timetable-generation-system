@@ -1,0 +1,437 @@
+/* ===========================
+   Body
+=========================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+header h2,
+header h3 {
+    margin: 0;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #1e293b;
+    position: fixed;
+    top: 70px;
+    left: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #06b6d4;
+}
+
+/* ===========================
+   Main Content
+=========================== */
+
+.main {
+    margin-left: 240px;
+    margin-top: 100px;
+    padding: 25px;
+}
+
+.main h1 {
+    margin-top: 0;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #0d6efd;
+    color: white;
+}
+
+button:hover {
+    background: #084298;
+}
+
+/* ===========================
+   Report Header
+=========================== */
+
+.report-header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.report-header h2 {
+    margin: 5px;
+    font-size: 34px;
+}
+
+.report-header h3 {
+    margin: 5px;
+    font-size: 26px;
+}
+
+.report-header p {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+    font-size: 15px;
+}
+
+th {
+    background: #d9d9d9;
+}
+
+.report-signature {
+    margin-top: 25px !important;
+    text-align: right !important;
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+}
+
+.signature-space {
+    height: 50px !important;
+}
+
+.signature-name {
+    font-size: 12px !important;
+    font-weight: bold !important;
+}
+
+.free-period {
+    text-align: center;
+    vertical-align: middle;
+    color: black;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   FINAL PRINT / REPORT FORMAT
+========================================= */
+
+@media print {
+
+    @page {
+        size: auto;
+        margin: 10mm;
+    }
+
+
+    /* =====================================
+       Hide screen-only elements
+    ===================================== */
+
+    header,
+    .sidebar,
+    .screen-title,
+    .report-settings,
+    .search-container,
+    button {
+        display: none !important;
+    }
+
+
+    /* =====================================
+       Page
+    ===================================== */
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: white !important;
+    }
+
+
+    .main {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        width: 100% !important;
+    }
+
+
+    /* =====================================
+       Print Area
+    ===================================== */
+
+    #printArea {
+
+        display: block !important;
+
+        width: 100% !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+    }
+
+
+    /* =====================================
+       Report Header
+    ===================================== */
+
+    .report-header {
+
+        width: 100% !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        text-align: center !important;
+
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+
+    .report-header h2 {
+
+        width: 100% !important;
+
+        margin: 0 0 4px 0 !important;
+        padding: 0 !important;
+
+        font-size: 15px !important;
+
+        line-height: 18px !important;
+
+        text-align: center !important;
+
+        white-space: nowrap !important;
+    }
+
+
+    .report-header h3 {
+
+        margin: 2px 0 !important;
+        padding: 0 !important;
+
+        font-size: 12px !important;
+
+        line-height: 15px !important;
+
+        text-align: center !important;
+    }
+
+
+    #reportTitle {
+
+        margin: 2px 0 4px 0 !important;
+
+        font-size: 13px !important;
+
+        line-height: 16px !important;
+
+        text-align: center !important;
+    }
+
+
+    #reportTime {
+
+        margin: 2px 0 5px 0 !important;
+
+        font-size: 12px !important;
+
+        line-height: 15px !important;
+
+        text-align: center !important;
+    }
+
+
+    #reportAcademicYear {
+
+        margin: 2px 0 5px 0 !important;
+
+        font-size: 12px !important;
+
+        line-height: 15px !important;
+
+        text-align: center !important;
+    }
+
+
+    /* =====================================
+       Report Tables
+    ===================================== */
+
+    #reportTable {
+
+        width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        border-collapse: collapse !important;
+
+        table-layout: fixed !important;
+
+        page-break-before: avoid !important;
+
+        break-before: avoid !important;
+    }
+
+
+    #reportTable thead {
+
+        display: table-header-group !important;
+    }
+
+
+    #reportTable tbody {
+
+        display: table-row-group !important;
+    }
+
+
+    #reportTable tr {
+
+        page-break-inside: avoid !important;
+
+        break-inside: avoid !important;
+    }
+
+
+    #reportTable th,
+    #reportTable td {
+
+        border: 1px solid #000 !important;
+
+        padding: 4px !important;
+
+        text-align: center !important;
+
+        vertical-align: middle !important;
+
+        font-size: 8px !important;
+
+        line-height: 10px !important;
+    }
+
+
+    #reportTable th {
+
+        background: #ddd !important;
+
+        font-weight: bold !important;
+    }
+
+
+    .report-cell {
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        line-height: 11px !important;
+
+        font-size: 8px !important;
+    }
+
+
+    .report-cell strong {
+
+        font-size: 9px !important;
+    }
+
+
+    .report-cell span {
+
+        font-size: 8px !important;
+    }
+
+
+    /* =====================================
+       HOD Signature Area
+    ===================================== */
+
+    .report-signature {
+
+        width: 100% !important;
+
+        margin-top: 25px !important;
+
+        text-align: right !important;
+
+        page-break-before: avoid !important;
+
+        break-before: avoid !important;
+    }
+
+
+    .signature-space {
+
+        height: 50px !important;
+    }
+
+
+    .signature-name {
+
+        font-size: 12px !important;
+
+        font-weight: bold !important;
+
+        padding-right: 8px !important;
+    }
+
+}

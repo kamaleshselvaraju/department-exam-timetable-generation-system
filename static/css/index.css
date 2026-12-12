@@ -1,0 +1,355 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #eef2f7;
+    color: #0f172a;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 70px;
+
+    background: #0f172a;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 40px;
+
+    z-index: 1000;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+}
+
+
+/* =========================================
+   LOGO / TITLE
+========================================= */
+
+.logo h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    padding: 11px 18px;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+
+    transition: .3s ease;
+}
+
+nav a:hover {
+    background: #06b6d4;
+    color: white;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+#hero {
+    height: 450px;
+
+    padding-top: 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(15, 23, 42, .60),
+            rgba(15, 23, 42, .60)),
+        url("/static/images/login-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+    color: white;
+
+    width: 90%;
+    max-width: 1000px;
+
+    padding: 40px;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    font-weight: 700;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 3px 10px rgba(0, 0, 0, .4);
+}
+
+.hero-content h2 {
+    font-size: 30px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, .4);
+}
+
+
+/* =========================================
+   COLLEGE IMAGE SECTION
+========================================= */
+
+body>div {
+
+    width: 100%;
+
+    padding: 50px 30px;
+
+    background: #f8fafc;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+body>div img {
+
+    display: block;
+
+    width: min(100%, 1100px);
+
+    height: auto;
+
+    max-height: 600px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .18);
+
+    border: 1px solid #dbeafe;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    line-height: 1.8;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer p:first-child {
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer a {
+    display: inline-block;
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 8px 0;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+footer p:last-child {
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(max-width:900px) {
+
+    header {
+        padding: 0 20px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    nav a {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: 45px;
+    }
+
+    .hero-content h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:650px) {
+
+    header {
+
+        height: auto;
+        min-height: 70px;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        padding: 12px 10px;
+
+        gap: 8px;
+    }
+
+    .logo h2 {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    #hero {
+        padding-top: 115px;
+        min-height: 85vh;
+
+        background-attachment: scroll;
+    }
+
+    .hero-content {
+        padding: 25px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content h2 {
+        font-size: 21px;
+    }
+
+    body>div {
+        padding: 30px 15px;
+    }
+
+    body>div img {
+        border-radius: 10px;
+    }
+
+    footer {
+        padding: 25px 15px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media(max-width:400px) {
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content h2 {
+        font-size: 18px;
+    }
+
+    nav a {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+
+}

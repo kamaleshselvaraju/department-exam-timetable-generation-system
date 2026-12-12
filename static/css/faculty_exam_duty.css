@@ -1,0 +1,183 @@
+/* ===========================
+   RESET
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body {
+    background: #eef2f7;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: #1e3a8a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 1000;
+}
+
+header h2 {
+    font-size: 22px;
+}
+
+header h3 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 240px;
+    height: 100%;
+    background: #1f2937;
+    overflow: auto;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 18px 20px;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #2563eb;
+    padding-left: 30px;
+}
+
+/* ===========================
+   MAIN
+=========================== */
+
+.main {
+    margin-left: 260px;
+    margin-top: 100px;
+    padding: 30px;
+}
+
+.main h1 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+/* ===========================
+   REPORT HEADER
+=========================== */
+
+.report-header {
+    background: white;
+    border: 2px solid #1e3a8a;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.report-header h2 {
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+.report-header h3 {
+    color: #333;
+    margin-bottom: 6px;
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 3px solid #000;
+}
+
+table th {
+    background: #1e3a8a;
+    color: white;
+    padding: 14px;
+    border: 2px solid #000;
+    font-size: 16px;
+    text-align: center;
+}
+
+table td {
+    padding: 14px;
+    border: 2px solid #000;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* table tr:nth-child(even) {
+    background: #f8fafc;
+} */
+
+
+/* ===========================
+   DUTY BADGE
+=========================== */
+
+.duty {
+    background: #16a34a;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* ===========================
+   PRINT
+=========================== */
+
+@media print {
+
+    header,
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin: 0;
+        padding: 0;
+    }
+
+    table {
+        border: 3px solid black;
+    }
+
+    table th,
+    table td {
+        border: 2px solid black;
+    }
+
+}

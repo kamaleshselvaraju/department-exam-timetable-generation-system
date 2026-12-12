@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Profile</title>
+
+    <link rel="stylesheet" href="/static/css/faculty_profile.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Faculty Profile</h3>
+
+    </header>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <a href="/faculty_dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty_timetable">📅 My Timetable</a>
+
+        <a href="/faculty_exam_duty">📝 My Exam Duty</a>
+
+        <a href="/faculty_profile">👤 My Profile</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <h1>My Profile</h1>
+
+        <div class="profile-card">
+
+            <table>
+
+                <tr>
+                    <th>Faculty ID</th>
+                    <td id="faculty_id"></td>
+                </tr>
+
+                <tr>
+                    <th>Faculty Name</th>
+                    <td id="faculty_name"></td>
+                </tr>
+
+                <tr>
+                    <th>Department</th>
+                    <td id="department"></td>
+                </tr>
+
+                <tr>
+                    <th>Designation</th>
+                    <td id="designation"></td>
+                </tr>
+
+                <tr>
+                    <th>Email ID</th>
+                    <td id="email"></td>
+                </tr>
+
+            </table>
+
+            <br>
+
+            <button onclick="window.location='/faculty_dashboard'">
+                ⬅ Back to Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="/static/js/faculty_profile.js"></script>
+
+</body>
+
+</html>

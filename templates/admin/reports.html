@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Reports</title>
+
+    <link rel="stylesheet" href="/static/css/reports.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Reports Module</h3>
+
+    </header>
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+    <div class="main">
+
+        <h1>REPORT MODULE</h1>
+
+        <div class="card-container">
+
+            <div class="report-card">
+
+                <div class="icon">📅</div>
+
+                <h2>Department Timetable Report</h2>
+
+                <p>
+                    Generate and print the department timetable
+                    based on academic year, semester and class.
+                </p>
+
+                <a href="/report" class="btn">
+                    Open Report
+                </a>
+
+            </div>
+
+            <div class="report-card">
+
+                <div class="icon">📝</div>
+
+                <h2>Exam Timetable Report</h2>
+
+                <p>
+                    Generate and print the examination timetable
+                    with exam schedule and subject details.
+                </p>
+
+                <a href="/exam_report" class="btn">
+                    Open Report
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

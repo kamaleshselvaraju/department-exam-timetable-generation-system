@@ -1,0 +1,275 @@
+/*=========================
+    Reset
+=========================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/*=========================
+    Body
+=========================*/
+
+body {
+    background: white;
+}
+
+/*=========================
+    Header
+=========================*/
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #1e3a8a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+header h2 {
+    font-size: 24px;
+}
+
+header h3 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+/*=========================
+    Sidebar
+=========================*/
+
+.sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 240px;
+    height: 100%;
+    background: #1e293b;
+    overflow: auto;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 16px 20px;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #2563eb;
+    padding-left: 30px;
+}
+
+/*=========================
+    Main
+=========================*/
+
+.main {
+    margin-left: 250px;
+    margin-top: 90px;
+    padding: 25px;
+}
+
+.main h1 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+/*=========================
+    Table
+=========================*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    table-layout: fixed;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+    font-size: 15px;
+}
+
+th {
+    background: #d9d9d9;
+}
+
+/* Day Order Column */
+.day-column {
+    font-weight: bold;
+    background: #f2f2f2;
+}
+
+/* Subject Cell */
+.subject-cell {
+    line-height: 1.7;
+}
+
+.subject-cell strong {
+    color: #0b2d89;
+    font-size: 17px;
+}
+
+.subject-cell p {
+    margin: 4px 0;
+}
+
+/*=========================
+    Responsive
+=========================*/
+
+@media(max-width:768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 210px;
+        padding: 15px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Faculty timetable one-page print layout */
+.timetable-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.timetable-heading-row h1 { margin-bottom: 0; }
+.print-button {
+    border: 0;
+    border-radius: 5px;
+    padding: 11px 20px;
+    background: #1e3a8a;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+.print-button:hover { background: #2563eb; }
+
+@media print {
+    /* Keep orientation selectable in the browser print dialog (portrait or landscape). */
+    .main { box-sizing: border-box !important; }
+    table { width: 100% !important; max-width: 100% !important; }
+    th, td { padding: 1.5mm 1mm !important; font-size: 7pt !important; line-height: 1.08 !important; }
+    .subject-cell, .subject-name, .subject-code, .faculty-name, .room-number,
+    .faculty-shift-entry { font-size: 7pt !important; line-height: 1.08 !important; }
+    .report-header { margin-bottom: 2mm !important; }
+    .student-info { gap: 1mm 4mm !important; padding: 2mm 3mm !important; margin-bottom: 2mm !important; }
+    .timetable-heading-row { margin-bottom: 2mm !important; }
+
+    @page { size: auto; margin: 5mm; }
+    html, body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    header, .sidebar, .print-button { display: none !important; }
+    .main {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: static !important;
+    }
+    .timetable-heading-row {
+        display: block !important;
+        margin: 0 0 3mm 0 !important;
+    }
+    .timetable-heading-row h1 {
+        color: #000 !important;
+        text-align: center !important;
+        font-size: 14pt !important;
+        margin: 0 0 3mm 0 !important;
+    }
+    .report-header {
+        text-align: center !important;
+        margin: 0 0 4mm 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .report-header h3 {
+        color: #000 !important;
+        font-size: 10pt !important;
+        margin: 0 0 1.5mm 0 !important;
+    }
+    .report-header p {
+        display: inline-block !important;
+        color: #000 !important;
+        font-size: 8.5pt !important;
+        margin: 0 5mm 1mm !important;
+    }
+    .report-header br { display: none !important; }
+    table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    thead { display: table-header-group !important; }
+    tbody, tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    th, td {
+        border: 1px solid #000 !important;
+        color: #000 !important;
+        padding: 3mm 2mm !important;
+        font-size: 8pt !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+    }
+    th { background: #e5e5e5 !important; font-weight: bold !important; }
+    .subject-cell { line-height: 1.2 !important; }
+    .subject-cell strong, .faculty-shift-entry strong {
+        color: #000 !important;
+        font-size: 8pt !important;
+    }
+    .subject-cell p, .faculty-shift-entry {
+        margin: 1mm 0 !important;
+        font-size: 8pt !important;
+        line-height: 1.2 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}
+@media (max-width: 768px) {
+    .timetable-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

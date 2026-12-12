@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Timetable</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/smart_timetable.css', v='20261008') }}">
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+<body>
+
+<header>
+    <h2>Department &amp; Exam Timetable Management System</h2>
+    <h3>Smart Timetable</h3>
+</header>
+
+<div class="sidebar">
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/faculty">👨‍🏫 Faculty</a>
+    <a href="/subject">📚 Subject</a>
+    <a href="/classroom">🏫 Classroom</a>
+    <a href="/department_timetable">📅 Department Timetable</a>
+    <a href="/smart_timetable">🤖 Smart Timetable</a>
+    <a href="/exam_timetable">📝 Exam Timetable</a>
+    <a href="/student">🎓 Student</a>
+    <a href="/reports">📄 Reports</a>
+    <a href="/select_shift">🔄 Change Shift</a>
+    <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+</div>
+
+<div class="main">
+
+    <div class="smart-header">
+        <div class="smart-header-text">
+            <h1>Smart Timetable Generator</h1>
+            <p>Generate one complete master timetable for all eligible classes in the selected shift.</p>
+        </div>
+    </div>
+
+    <div class="smart-info-container">
+        <div class="smart-info-card">
+            <h3>Current Shift</h3>
+            <p id="currentShift">Loading...</p>
+        </div>
+
+        <div class="smart-info-card">
+            <h3>Academic Year</h3>
+            <p id="academicYear">Loading...</p>
+        </div>
+
+        <div class="smart-info-card">
+            <h3>Semester Type</h3>
+            <p id="semesterType">Loading...</p>
+        </div>
+    </div>
+
+    <div class="smart-box">
+        <h2>Generation Scope</h2>
+        <p>The generator automatically processes every class allowed for the current shift.</p>
+
+        <div id="classScope" class="generation-scope">
+            <div class="loading-message">Loading eligible classes...</div>
+        </div>
+
+        <div class="generation-note">
+            <strong>Generation Mode:</strong>
+            All eligible classes are generated together. The existing Manual Department Timetable is not modified by generation.
+            Replacement is a separate administrator action and overwrites only the current shift and active-semester manual entries.
+        </div>
+    </div>
+
+    <div class="smart-box">
+        <h2>Smart Generation</h2>
+        <p>Verify the shift and academic settings, then generate the master timetable.</p>
+
+        <div class="buttons">
+            <button type="button" id="generateBtn" disabled>Generate Smart Timetable</button>
+            <button type="button" id="clearBtn">Clear</button>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <div class="smart-box">
+        <div class="result-header">
+            <div>
+                <h2>Generated Smart Timetable</h2>
+                <p>Review the generated master timetable before using it elsewhere.</p>
+            </div>
+            <div class="result-actions">
+                <div id="resultSummary" class="result-summary">No timetable generated.</div>
+                <button type="button" id="replaceBtn" class="replace-button" hidden disabled>Replace Manual Timetable</button>
+            </div>
+        </div>
+
+        <div id="timetableResult" class="timetable-result">
+            <div class="empty-result">
+                <div class="icon">📅</div>
+                <h3>No Timetable Generated</h3>
+                <p>Click "Generate Smart Timetable" to create the master timetable.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/smart_timetable.js', v='20261008') }}"></script>
+</body>
+</html>

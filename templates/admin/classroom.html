@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Classroom Management</title>
+
+    <link rel="stylesheet" href="/static/css/classroom.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Classroom Management</h3>
+
+    </header>
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+    <div class="main">
+
+        <h1>Classroom Management</h1>
+
+        <p class="active-shift">Active shift: <strong>{{ admin_shift }}</strong></p>
+
+        <div class="form-box">
+
+            <input type="text" id="room_number" placeholder="Room Number (Example: A101)">
+
+            <input type="text" id="room_name" placeholder="Room Name">
+
+            <select id="room_type">
+
+                <option value="Classroom">Classroom</option>
+
+                <option value="Lab">Lab</option>
+
+            </select>
+
+            <input type="number" id="capacity" placeholder="Capacity">
+
+            <div class="buttons">
+
+                <button id="save" onclick="saveRoom()">Save</button>
+
+                <button id="update" onclick="updateRoom()">Update</button>
+
+                <button id="delete" onclick="deleteRoom()">Delete</button>
+
+                <button id="clear" onclick="clearForm()">Clear</button>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <input type="text" id="search" placeholder="Search Room Number...">
+
+        <br><br>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <!-- <th>ID</th> -->
+
+                    <th>Room Number</th>
+
+                    <th>Room Name</th>
+
+                    <th>Room Type</th>
+
+                    <th>Capacity</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="roomTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script src="/static/js/classroom.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Department Timetable</title>
+
+    <link rel="stylesheet" href="/static/css/department_timetable.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Department Timetable</h3>
+
+    </header>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <h1>Department Timetable</h1>
+
+        <div class="current-shift">
+            Current Shift:
+            <strong id="currentShift">Loading...</strong>
+        </div><br>
+
+        <div class="form-box">
+
+            <!-- Department -->
+
+            <select id="department" >
+
+                <option value="BCA1">BCA - 1st Year</option>
+
+                <option value="BCA2">BCA - 2nd Year</option>
+
+                <option value="BCA3">BCA - 3rd Year</option>
+
+                <option value="MCA1">MCA - 1st Year</option>
+
+                <option value="MCA2">MCA - 2nd Year</option>
+
+            </select>
+
+            <!-- Semester -->
+
+            <select id="semester">
+
+            </select>
+
+            <!-- Day Order -->
+
+            <select id="day_order">
+
+                <option value="1">Day Order I</option>
+                <option value="2">Day Order II</option>
+                <option value="3">Day Order III</option>
+                <option value="4">Day Order IV</option>
+                <option value="5">Day Order V</option>
+                <option value="6">Day Order VI</option>
+
+            </select>
+
+            <!-- Period -->
+
+            <select id="period_no">
+
+                <option value="1">Period 1</option>
+                <option value="2">Period 2</option>
+                <option value="3">Period 3</option>
+                <option value="4">Period 4</option>
+                <option value="5">Period 5</option>
+
+            </select>
+
+            <!-- Subject -->
+
+            <select id="subject">
+
+                <option value="">Select Subject</option>
+
+            </select>
+
+            <!-- Faculty -->
+
+            <select id="faculty">
+
+                <option value="">Select Faculty</option>
+
+            </select>
+
+            <!-- Room -->
+
+            <select id="room">
+
+                <option value="">Select Room</option>
+
+            </select>
+
+            <div class="buttons">
+
+                <button id="save" type="button" onclick="saveTimetable()">Save</button>
+
+                <button id="update" type="button" onclick="updateTimetable()">Update</button>
+
+                <button id="delete" type="button" onclick="deleteTimetable()">Delete</button>
+
+                <button id="clear" type="button" onclick="clearForm()">Clear</button>
+
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <input type="text" id="search" placeholder="Search Department / Semester / Subject / Faculty / Room">
+
+        <br><br>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <!-- <th>ID</th> -->
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th>Day Order</th>
+                    <th>Period</th>
+                    <th>Subject</th>
+                    <th>Faculty</th>
+                    <th>Room</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="timetableTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script src="/static/js/department_timetable.js"></script>
+
+</body>
+
+</html>

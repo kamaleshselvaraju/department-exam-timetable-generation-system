@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Select Shift</title>
+
+    <link rel="stylesheet"
+          href="/static/css/shift_selection.css">
+
+</head>
+
+<body>
+
+<div class="shift-page">
+
+    <div class="shift-card">
+
+        <h1>Welcome, Administrator</h1>
+
+        <p>Select the working shift to continue</p>
+
+        <div class="shift-options">
+
+            <button
+                type="button"
+                onclick="selectShift('Shift I')">
+
+                <span>Shift I</span>
+
+                <small>Regular Shift</small>
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="selectShift('Shift II')">
+
+                <span>Shift II</span>
+
+                <small>Evening Shift</small>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function selectShift(shift) {
+
+    fetch("/set_admin_shift", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            shift: shift
+        })
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (data.success) {
+
+            window.location.href = "/dashboard";
+
+        }
+        else {
+
+            alert(data.message);
+
+        }
+
+    })
+
+    .catch(error => {
+
+        console.log("Shift Error:", error);
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

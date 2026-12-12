@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management</title>
+
+    <link rel="stylesheet" href="/static/css/student.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Student Management</h3>
+
+    </header>
+
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <h1>Student Management</h1>
+
+        <p class="active-shift">Active shift: <strong>{{ admin_shift }}</strong></p>
+
+
+        <!-- Student Form -->
+
+        <div class="form-container">
+
+            <div class="form-group">
+
+                <label>Register Number</label>
+
+                <input type="text" id="register_number" placeholder="Enter Register Number">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Student Name</label>
+
+                <input type="text" id="student_name" placeholder="Enter Student Name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Department</label>
+
+                <select id="department">
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    <option value="BCA">
+                        BCA
+                    </option>
+
+                    <option value="MCA">
+                        MCA
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Semester</label>
+
+                <select id="semester">
+
+                    <option value="">
+                        Select Semester
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+            <label for="shift">
+                Shift
+            </label>
+
+            <select id="shift" data-admin-shift="{{ admin_shift }}" disabled>
+                <option value="{{ admin_shift }}">{{ admin_shift }}</option>
+            </select>
+
+            </div>
+
+
+
+            <!-- Buttons -->
+
+            <div class="button-container">
+
+                <button type="button" id="save">
+                    Save
+                </button>
+
+                <button type="button" id="update">
+                    Update
+                </button>
+
+                <button type="button" id="delete">
+                    Delete
+                </button>
+
+                <button type="button" id="clear">
+                    Clear
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Search -->
+
+        <div class="search-container">
+
+            <input type="text" id="search" placeholder="Search Register Number / Student Name / Department">
+
+        </div>
+
+
+        <!-- Student Table -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <!-- <th>ID</th> -->
+
+                        <th>Register Number</th>
+
+                        <th>Student Name</th>
+
+                        <th>Department</th>
+
+                        <th>Semester</th>
+
+                        <th>Shift</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script src="/static/js/student.js"></script>
+
+</body>
+
+</html>

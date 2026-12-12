@@ -1,0 +1,30 @@
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Python artifacts and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and local backups
+*.log
+*.bak
+*.sql.bak
+
+# Database backups (may contain private data)
+database_backup/
+
+# Internal migration and faculty mapping data
+PHASE2_MISSING_TIMETABLE_FACULTY.csv
+PHASE2_SUBJECT_FACULTY_MAPPING.csv
+# Internal Phase 2 timetable migration and validation scripts
+PHASE2_TIMETABLE_SLOT_PREFLIGHT.sql
+PHASE2_TIMETABLE_SLOT_INDEX.sql
+# Local editor settings
+.vscode/
+
+# College image excluded from public repository
+static/images/09TYCOLLEGE.jpg

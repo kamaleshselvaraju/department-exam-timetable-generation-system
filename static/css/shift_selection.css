@@ -1,0 +1,123 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f4f6f9;
+
+}
+
+.shift-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+.shift-card {
+
+    width: 100%;
+
+    max-width: 600px;
+
+    background: #ffffff;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+
+    text-align: center;
+
+}
+
+.shift-card h1 {
+
+    margin-bottom: 10px;
+
+}
+
+.shift-card p {
+
+    color: #666;
+
+    margin-bottom: 30px;
+
+}
+
+.shift-options {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+.shift-options button {
+
+    padding: 25px 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    background: #1f4e79;
+
+    color: white;
+
+    transition: 0.2s;
+
+}
+
+.shift-options button:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.shift-options span {
+
+    display: block;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+
+}
+
+.shift-options small {
+
+    display: block;
+
+    font-size: 13px;
+
+}
+
+@media (max-width: 600px) {
+
+    .shift-options {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

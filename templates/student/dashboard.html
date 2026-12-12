@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/student_dashboard.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>
+            Department & Exam Timetable Management System
+        </h2>
+
+        <h3>
+            Student Dashboard
+        </h3>
+
+    </header>
+
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <a href="/student_dashboard" class="active">
+            🏠 Dashboard
+        </a>
+
+        <a href="/student_timetable">
+            📅 My Timetable
+        </a>
+
+        <a href="/student_exam_timetable">
+            📝 My Exam Timetable
+        </a>
+
+        <a href="/student_profile">
+            👤 My Profile
+        </a>
+
+        <form method="post" action="/student_logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <h1>
+            Welcome, <span id="studentName"></span>
+        </h1>
+
+
+        <!-- Student Information -->
+
+        <div class="student-info">
+
+            <h2>Student Information</h2>
+
+            <p>
+                Register Number :
+                <span id="registerNumber"></span>
+            </p>
+
+            <p>
+                Department :
+                <span id="department"></span>
+            </p>
+
+            <p>
+                Semester :
+                <span id="semester"></span>
+            </p>
+
+            <p>
+                Shift:
+                <strong id="studentShift">Loading...</strong>
+            </p>
+
+        </div>
+
+
+        <!-- Dashboard Cards -->
+
+        <div class="card-container">
+
+
+            <!-- My Timetable -->
+
+            <div class="dashboard-card">
+
+                <div class="icon">
+                    📅
+                </div>
+
+                <h2>
+                    My Timetable
+                </h2>
+
+                <p>
+                    View your weekly department timetable.
+                </p>
+
+                <a href="/student_timetable">
+                    Open Timetable
+                </a>
+
+            </div>
+
+
+            <!-- Exam Timetable -->
+
+            <div class="dashboard-card">
+
+                <div class="icon">
+                    📝
+                </div>
+
+                <h2>
+                    My Exam Timetable
+                </h2>
+
+                <p>
+                    View your examination schedule.
+                </p>
+
+                <a href="/student_exam_timetable">
+                    Open Exam Timetable
+                </a>
+
+            </div>
+
+
+            <!-- Profile -->
+
+            <div class="dashboard-card">
+
+                <div class="icon">
+                    👤
+                </div>
+
+                <h2>
+                    My Profile
+                </h2>
+
+                <p>
+                    View your student information.
+                </p>
+
+                <a href="/student_profile">
+                    View Profile
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <script src="/static/js/student_dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Timetable Report</title>
+
+    <link rel="stylesheet" href="/static/css/report.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Report Module</h3>
+
+    </header>
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+    <div class="main">
+
+        <!-- <h1>Department Timetable Report</h1> -->
+        <h1 class="screen-title">
+            Department Timetable Report
+        </h1>
+
+        <p>
+            Current Shift:
+            <strong id="currentShift"></strong>
+        </p>
+
+        <br>
+
+        <div class="report-settings">
+
+            <label>Report Type</label>
+
+            <select id="reportType" onchange="changeReport()">
+
+                <option value="department">
+                    Department Timetable
+                </option>
+
+                <option value="exam">
+                    Exam Timetable
+                </option>
+
+            </select><br><br>
+            <label>Academic Year</label>
+
+            <select id="academic_year">
+                <option>2025-2026</option>
+                <option>2026-2027</option>
+                <option>2027-2028</option>
+            </select><br><br>
+
+
+
+            <div id="departmentOptions">
+
+                <label>Semester</label>
+
+                <select id="active_semester">
+                    <option value="Odd">Odd Semester</option>
+                    <option value="Even">Even Semester</option>
+                </select><br><br>
+
+                <label>Class</label>
+
+                <select id="classFilter">
+
+                    <option value="ALL">All Classes</option>
+
+                    <option value="BCA1">BCA - I Year</option>
+
+                    <option value="BCA2">BCA - II Year</option>
+
+                    <option value="BCA3">BCA - III Year</option>
+
+                    <option value="MCA1">MCA - I Year</option>
+
+                    <option value="MCA2">MCA - II Year</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <button onclick="saveAndGenerateReport()">
+            Generate Report
+        </button>
+
+        <button onclick="window.print()">🖨 Print Report</button>
+
+        <!-- <br><br> -->
+
+        <div id="printArea">
+
+            <div class="report-header">
+
+                <h2>
+                    THANTHAI PERIYAR GOVERNMENT ARTS AND SCIENCE COLLEGE (AUTONOMOUS), TIRUCHIRAPPALLI - 620 023
+                </h2>
+
+                <h3>
+                    DEPARTMENT OF COMPUTER APPLICATIONS
+                </h3>
+
+                <h3 id="reportTitle">
+                    TIME TABLE
+                </h3>
+
+            </div>
+
+            <table id="reportTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th rowspan="3">Day Order</th>
+
+                        <th rowspan="3">Class</th>
+
+                        <th colspan="5">Hours</th>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>1 </th>
+                        <th>2 </th>
+                        <th>3 </th>
+                        <th>4 </th>
+                        <th>5 </th>
+
+                    </tr>
+
+                    <!-- <tr>
+                        <th>
+                            09:30 - 10:25
+                        </th>
+                        <th>
+                            10:25 - 11:20
+                        </th>
+                        <th>
+                            11:20 - 12:15
+                        </th>
+                        <th>
+                            12:15 - 01:10
+                        </th>
+                        <th>
+                            01:10 - 02:05
+                        </th>
+
+                    </tr> -->
+                    <tr id="periodTimeRow">
+                    </tr>
+
+                </thead>
+
+                <tbody id="reportBody">
+
+                </tbody>
+
+            </table>
+
+            <div class="report-signature">
+
+                <div class="signature-space"></div>
+
+                <div class="signature-name">
+                    HEAD OF THE DEPARTMENT
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="examPrintArea" style="display:none;">
+
+            <div class="report-header">
+
+                <h2>
+                    THANTHAI PERIYAR GOVERNMENT ARTS AND SCIENCE COLLEGE (AUTONOMOUS), TIRUCHIRAPPALLI - 620 023
+                </h2>
+
+                <h3>
+                    DEPARTMENT OF COMPUTER APPLICATIONS
+                </h3>
+
+                <h3 id="examTitle">
+                    EXAM TIME TABLE
+                </h3>
+
+                <p>
+                    Academic Year :
+                    <span id="examYear"></span>
+                </p>
+
+                <p>
+                    Time :
+                    <span id="examTime"></span>
+                </p>
+
+            </div>
+
+            <table id="examReportTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>MCA-I</th>
+                        <th>MCA-II</th>
+                        <th>BCA-I</th>
+                        <th>BCA-II</th>
+                        <th>BCA-III</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="examReportBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <script src="/static/js/report.js"></script>
+
+</body>
+
+</html>

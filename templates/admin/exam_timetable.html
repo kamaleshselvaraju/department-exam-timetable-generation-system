@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Timetable</title>
+
+    <link rel="stylesheet" href="/static/css/exam_timetable.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Exam Timetable</h3>
+
+    </header>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <h1>Exam Timetable</h1>
+
+        <p class="current-shift">
+            Current Shift:
+            <strong id="currentShift">Loading...</strong>
+        </p><br>
+
+        <input type="hidden" id="exam_id">
+
+        <div class="form-box">
+
+            <select id="academic_year">
+
+                <option value="">Select Academic Year</option>
+
+                <option value="2025-2026">
+                    2025-2026
+                </option>
+
+                <option value="2026-2027" selected>
+                    2026-2027
+                </option>
+
+                <option value="2027-2028">
+                    2027-2028
+                </option>
+
+            </select>
+
+            <select id="exam_name">
+
+                <option value="">Select Exam</option>
+
+                <option value="CIA TEST - I">CIA TEST - I</option>
+
+                <option value="CIA TEST - II">CIA TEST - II</option>
+
+                <option value="MODEL EXAMINATION">MODEL EXAMINATION</option>
+
+                <!-- <option value="Practical Examination">Practical Examination</option> -->
+
+            </select>
+
+            <select id="department">
+
+                <option value="BCA1">BCA - 1st Year</option>
+
+                <option value="BCA2">BCA - 2nd Year</option>
+
+                <option value="BCA3">BCA - 3rd Year</option>
+
+                <option value="MCA1">MCA - 1st Year</option>
+
+                <option value="MCA2">MCA - 2nd Year</option>
+
+            </select>
+
+            <select id="semester">
+
+            </select>
+
+            <select id="subject">
+
+                <option value="">Select Subject</option>
+
+            </select>
+
+            <input type="date" id="exam_date">
+
+            <select id="session">
+
+                <option value="FN">FN</option>
+                <option value="AN">AN</option>
+
+            </select>
+
+            <input type="time" id="start_time">
+
+            <input type="time" id="end_time">
+
+            <select id="room">
+
+                <option value="">Select Room</option>
+
+            </select>
+
+            <select id="faculty">
+
+                <option value="">Select Invigilator</option>
+
+            </select>
+
+            <div class="buttons">
+
+                <button id="save" onclick="saveExam()">Save</button>
+
+                <button id="update" onclick="updateExam()">Update</button>
+
+                <button id="delete" onclick="deleteExam()">Delete</button>
+
+                <button id="clear" onclick="clearForm()">Clear</button>
+
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <input type="text" id="search" placeholder="Search by Exam, Subject, Department...">
+
+        <br><br>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <!-- <th>ID</th> -->
+                    <th>Academic Year</th>
+                    <th>Exam</th>
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th>Shift</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Session</th>
+                    <th>Time</th>
+                    <th>Room</th>
+                    <th>Invigilator</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="examTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script src="/static/js/exam_timetable.js"></script>
+
+</body>
+
+</html>

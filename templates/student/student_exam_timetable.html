@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Exam Timetable</title>
+
+    <link rel="stylesheet" href="/static/css/student_exam_timetable.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>
+            Department & Exam Timetable Management System
+        </h2>
+
+        <h3>
+            My Exam Timetable
+        </h3>
+
+    </header>
+
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <a href="/student_dashboard">
+            🏠 Dashboard
+        </a>
+
+        <a href="/student_timetable">
+            📅 My Timetable
+        </a>
+
+        <a href="/student_exam_timetable" class="active">
+            📝 My Exam Timetable
+        </a>
+
+        <a href="/student_profile">
+            👤 My Profile
+        </a>
+
+        <form method="post" action="/student_logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <h1>
+            My Exam Timetable
+        </h1>
+
+
+        <!-- Student Information -->
+
+        <div class="student-info">
+
+            <h2 id="studentName"></h2>
+
+            <p>
+                Register Number :
+                <span id="registerNumber"></span>
+            </p>
+
+            <p>
+                Department :
+                <span id="studentDepartment"></span>
+            </p>
+
+            <p>
+                Semester :
+                <span id="studentSemester"></span>
+            </p>
+
+            <p>
+                Academic Year :
+                <span id="academicYear"></span>
+            </p>
+
+            <p>
+                Semester Type :
+                <span id="semesterType"></span>
+            </p>
+
+        </div>
+
+
+        <!-- Exam Timetable -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Subject Code</th>
+
+                        <th>Subject</th>
+
+                        <th>Start Time</th>
+
+                        <th>End Time</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="examTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script src="/static/js/student_exam_timetable.js"></script>
+
+</body>
+
+</html>

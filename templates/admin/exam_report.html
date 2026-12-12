@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Exam Timetable Report</title>
+
+    <link rel="stylesheet" href="/static/css/report.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Exam Report</h3>
+
+    </header>
+
+
+    <!-- =========================
+     Sidebar
+========================= -->
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+
+    <!-- =========================
+     Main Content
+========================= -->
+
+    <div class="main">
+
+        <h1 class="screen-title">
+            Exam Timetable Report
+        </h1>
+
+
+        <br>
+
+
+        <!-- =========================
+         Report Settings
+    ========================= -->
+
+        <!-- <div class="report-settings">
+
+            <label>Report Type</label>
+
+            <select id="reportType" onchange="changeReport()">
+
+                <option value="department">
+                    Department Timetable
+                </option>
+
+                <option value="exam" selected>
+                    Exam Timetable
+                </option>
+
+            </select>
+
+            <label>Exam</label>
+
+            <select id="exam_name">
+
+                <option value="CIA TEST - I">
+                    CIA TEST - I
+                </option>
+
+                <option value="CIA TEST - II">
+                    CIA TEST - II
+                </option>
+
+                <option value="MODEL EXAMINATION">
+                    MODEL EXAMINATION
+                </option>
+
+            </select>
+
+        </div> -->
+        <div class="report-settings">
+
+            <!-- Report Type -->
+
+            <label>Report Type</label>
+
+            <select id="reportType" onchange="changeReport()">
+
+                <option value="department">
+                    Department Timetable
+                </option>
+
+                <option value="exam" selected>
+                    Exam Timetable
+                </option>
+
+            </select>
+
+
+            <!-- Academic Year -->
+
+            <label>Academic Year</label>
+
+            <select id="academic_year">
+
+                <option value="2025-2026">
+                    2025-2026
+                </option>
+
+                <option value="2026-2027" selected>
+                    2026-2027
+                </option>
+
+                <option value="2027-2028">
+                    2027-2028
+                </option>
+
+            </select>
+
+
+            <!-- Odd / Even -->
+
+            <label>Semester</label>
+
+            <select id="active_semester">
+
+                <option value="Odd">
+                    Odd Semester
+                </option>
+
+                <option value="Even">
+                    Even Semester
+                </option>
+
+            </select>
+
+
+            <!-- Exam -->
+
+            <label>Exam</label>
+
+            <select id="exam_name">
+
+                <option value="CIA TEST - I">
+                    CIA TEST - I
+                </option>
+
+                <option value="CIA TEST - II">
+                    CIA TEST - II
+                </option>
+
+                <option value="MODEL EXAMINATION">
+                    MODEL EXAMINATION
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <br>
+
+
+        <!-- =========================
+         Buttons
+    ========================= -->
+
+        <button onclick="loadExamReport()">
+            Generate Report
+        </button>
+
+        <button onclick="window.print()">
+            🖨 Print Report
+        </button>
+
+
+        <br><br>
+
+
+        <!-- =========================
+         Print Area
+    ========================= -->
+
+        <div id="printArea">
+
+
+            <!-- =========================
+             Exam Report Header
+        ========================= -->
+
+            <div class="report-header">
+
+                <h2>
+
+                    THANTHAI PERIYAR GOVERNMENT ARTS AND SCIENCE COLLEGE
+                    (AUTONOMOUS), TIRUCHIRAPPALLI - 620 023.
+
+                </h2>
+
+
+                <h3>
+
+                    DEPARTMENT OF COMPUTER APPLICATIONS
+
+                </h3>
+
+
+                <h3 id="reportTitle">
+
+                    CIA TEST - I SCHEDULE – AUGUST 2026
+
+                </h3>
+
+
+                <h3 id="reportTime">
+
+                    TIME : 09:30 A.M TO 11:30 A.M
+
+                </h3>
+
+            </div>
+
+
+            <!-- =========================
+             Exam Table
+        ========================= -->
+
+            <table id="reportTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            DATE
+                        </th>
+
+                        <th>
+                            I - BCA
+                        </th>
+
+                        <th>
+                            II - BCA
+                        </th>
+
+                        <th>
+                            III - BCA
+                        </th>
+
+                        <th>
+                            I - MCA
+                        </th>
+
+                        <th>
+                            II - MCA
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="examReportBody">
+
+                </tbody>
+
+            </table>
+
+
+            <br>
+            <br>
+            <br>
+
+
+            <!-- =========================
+             Footer
+        ========================= -->
+
+            <div style="text-align:right;font-weight:bold;">
+
+                HEAD OF THE DEPARTMENT
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <script src="/static/js/exam_report.js"></script>
+
+</body>
+
+</html>

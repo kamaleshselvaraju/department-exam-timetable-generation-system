@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+
+    <link rel="stylesheet" href="/static/css/logout.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>Department & Exam Timetable Management System</h2>
+
+        <h3>Dashboard</h3>
+
+    </header>
+
+
+    <div class="sidebar">
+
+        <a href="/dashboard">🏠 Dashboard</a>
+
+        <a href="/faculty">👨‍🏫 Faculty</a>
+
+        <a href="/subject">📚 Subject</a>
+
+        <a href="/classroom">🏫 Classroom</a>
+
+        <a href="/department_timetable">📅 Department Timetable</a>
+        <a href="/smart_timetable">🤖 Smart Timetable</a>
+
+        <a href="/exam_timetable">📝 Exam Timetable</a>
+
+        <a href="/student">🎓 Student</a>
+
+        <a href="/reports">📄 Reports</a>
+
+        <a href="/select_shift">🔄 Change Shift</a>
+
+        <form method="post" action="/logout" style="display:inline"><button type="submit">🚪 Logout</button></form>
+
+    </div>
+
+
+    <div class="main">
+
+        <h1>Dashboard</h1><br>
+
+        <p class="current-shift">
+
+            Current Shift:
+            <strong>{{ admin_shift }}</strong>
+
+        </p>
+
+
+        <div class="cards">
+
+
+            <!-- Faculty -->
+
+            <div class="card">
+
+                <h2 id="faculty_count">0</h2>
+
+                <p>Total Faculty</p>
+
+            </div>
+
+
+            <!-- Subject -->
+
+            <div class="card">
+
+                <h2 id="subject_count">0</h2>
+
+                <p>Total Subjects</p>
+
+            </div>
+
+
+            <!-- Classroom -->
+
+            <div class="card">
+
+                <h2 id="room_count">0</h2>
+
+                <p>Total Classrooms</p>
+
+            </div>
+
+
+            <!-- Student -->
+
+            <div class="card">
+
+                <h2 id="student_count">0</h2>
+
+                <p>Total Students</p>
+
+            </div>
+
+
+            <!-- Department Timetable -->
+
+            <div class="card">
+
+                <h2 id="timetable_count">0</h2>
+
+                <p>Department Timetable</p>
+
+            </div>
+
+
+            <!-- Exam Timetable -->
+
+            <div class="card">
+
+                <h2 id="exam_count">0</h2>
+
+                <p>Exam Timetable</p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <script src="/static/js/dashboard.js"></script>
+
+</body>
+
+</html>

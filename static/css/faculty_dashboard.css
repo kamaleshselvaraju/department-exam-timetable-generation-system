@@ -1,0 +1,187 @@
+/* ===========================
+   Reset
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===========================
+   Body
+=========================== */
+
+body {
+    background: #f4f6f9;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #1e3a8a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 1000;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
+}
+
+header h2 {
+    font-size: 24px;
+}
+
+header h3 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+
+.sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 240px;
+    height: calc(100vh - 70px);
+    background: #1e293b;
+    padding-top: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 16px 25px;
+    font-size: 17px;
+    transition: .3s;
+}
+
+.sidebar a:hover {
+    background: #2563eb;
+    padding-left: 35px;
+}
+
+/* ===========================
+   Main
+=========================== */
+
+.main {
+    margin-left: 240px;
+    margin-top: 90px;
+    padding: 30px;
+}
+
+.main h1 {
+    color: #1e3a8a;
+    margin-bottom: 25px;
+}
+
+/* ===========================
+   Welcome Card
+=========================== */
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .1);
+    margin-bottom: 30px;
+}
+
+.card h2 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 18px;
+    color: #444;
+    margin: 8px 0;
+}
+
+/* ===========================
+   Dashboard Cards
+=========================== */
+
+.cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.box {
+    flex: 1;
+    min-width: 250px;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .1);
+    transition: .3s;
+    cursor: pointer;
+}
+
+.box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.box h2 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.box h3 {
+    color: #1e3a8a;
+    font-size: 22px;
+}
+
+.box p {
+    font-size: 17px;
+    color: #444;
+    margin: 12px 0;
+}
+
+.box a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #1e3a8a;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: .3s;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+}
