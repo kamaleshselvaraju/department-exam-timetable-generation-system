@@ -1,0 +1,27 @@
+/* Shared Logout Button Styling */
+
+.sidebar form {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar form button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: white;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+}
+
+.sidebar form button:hover {
+    background: #06b6d4;
+}
