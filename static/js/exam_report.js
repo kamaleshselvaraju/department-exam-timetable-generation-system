@@ -2,9 +2,6 @@ function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
 }
 
-//=========================================
-// Page Load
-//=========================================
 
 window.onload = function () {
 
@@ -13,9 +10,7 @@ window.onload = function () {
 };
 
 
-//=========================================
 // Format Date as DD/MM/YYYY
-//=========================================
 
 function formatDate(dateValue) {
 
@@ -38,10 +33,6 @@ function formatDate(dateValue) {
 }
 
 
-//=========================================
-// Get Month and Year
-//=========================================
-
 function getMonthYear(dateValue) {
 
     if (!dateValue) {
@@ -61,10 +52,6 @@ function getMonthYear(dateValue) {
     return month.toUpperCase() + " " + year;
 }
 
-
-//=========================================
-// Format Time
-//=========================================
 
 function formatTime(timeValue) {
 
@@ -101,19 +88,11 @@ function formatTime(timeValue) {
 }
 
 
-//=========================================
-// Load Exam Report
-//=========================================
-
 function loadExamReport() {
 
     let examName =
         document.getElementById("exam_name").value;
 
-    // fetch(
-    //     "/get_exam_report?exam_name=" +
-    //     encodeURIComponent(examName)
-    // )
     let academicYear =
     document.getElementById("academic_year").value;
 
@@ -160,10 +139,6 @@ function loadExamReport() {
             }
 
 
-            //=========================================
-            // Exam Title
-            //=========================================
-
             let firstDate =
                 data[0].exam_date;
 
@@ -176,10 +151,6 @@ function loadExamReport() {
                 " SCHEDULE – " +
                 monthYear;
 
-
-            //=========================================
-            // Exam Time
-            //=========================================
 
             let startTime =
                 formatTime(data[0].start_time);
@@ -195,16 +166,8 @@ function loadExamReport() {
                 endTime;
 
 
-            //=========================================
-            // Class Mapping
-            //=========================================
-
             const classes = [
 
-                // {
-                //     department: "MCA2",
-                //     title: "II - MCA"
-                // },
 
                 {
                     department: "BCA1",
@@ -234,10 +197,6 @@ function loadExamReport() {
             ];
 
 
-            //=========================================
-            // Get Unique Exam Dates
-            //=========================================
-
             let dates = [];
 
             data.forEach(function (item) {
@@ -254,10 +213,6 @@ function loadExamReport() {
             });
 
 
-            //=========================================
-            // Build Report Table
-            //=========================================
-
             let html = "";
 
 
@@ -265,10 +220,6 @@ function loadExamReport() {
 
                 html += "<tr>";
 
-
-                //=====================================
-                // Date
-                //=====================================
 
                 html += `
                 <td>
@@ -278,10 +229,6 @@ function loadExamReport() {
                 </td>
             `;
 
-
-                //=====================================
-                // Classes
-                //=====================================
 
                 classes.forEach(function (cls) {
 
@@ -360,10 +307,6 @@ function loadExamReport() {
 
 }
 
-
-//=========================================
-// Change Report
-//=========================================
 
 function changeReport() {
 

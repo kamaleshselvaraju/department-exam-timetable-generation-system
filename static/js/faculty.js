@@ -56,7 +56,6 @@ function saveFaculty() {
 
             designation: document.getElementById("designation").value,
 
-            // phone: document.getElementById("phone").value
             email: document.getElementById("email").value
 
         })
@@ -77,19 +76,6 @@ function saveFaculty() {
 
 }
 
-// function selectFaculty(id, name, dept, desig, phone) {
-
-//     selectedId = id;
-
-//     document.getElementById("faculty_name").value = name;
-
-//     document.getElementById("department").value = dept;
-
-//     document.getElementById("designation").value = desig;
-
-//     document.getElementById("phone").value = phone;
-
-// }
 
 function selectFaculty(id, name, dept, desig, email) {
 
@@ -105,45 +91,6 @@ function selectFaculty(id, name, dept, desig, email) {
 
 }
 
-// function updateFaculty() {
-
-//     fetch("/update_faculty/" + selectedId, {
-
-//         method: "PUT",
-
-//         headers: {
-
-//             "Content-Type": "application/json"
-
-//         },
-
-//         body: JSON.stringify({
-
-//             faculty_name: document.getElementById("faculty_name").value,
-
-//             department: document.getElementById("department").value,
-
-//             designation: document.getElementById("designation").value,
-
-//             phone: document.getElementById("phone").value
-
-//         })
-
-//     })
-
-//         .then(res => res.json())
-
-//         .then(data => {
-
-//             alert(data.message);
-
-//             loadFaculty();
-
-//             clearForm();
-
-//         });
-
-// }
 
 function updateFaculty() {
 
@@ -221,9 +168,6 @@ function clearForm() {
 
 }
 
-//=========================================
-// Search Faculty
-//=========================================
 
 function searchFaculty() {
 

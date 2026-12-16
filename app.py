@@ -88,9 +88,6 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
 )
 
-# =========================================================================================================================
-#                                               Database Configuration
-# =========================================================================================================================
 
 # Defaults are intended for a local WAMP installation. Configure DB_* environment
 # variables for other environments; do not use a root account in a deployed system.
@@ -121,9 +118,6 @@ def get_connection():
         client_flag=pymysql.constants.CLIENT.FOUND_ROWS
     )
 
-#=======================================
-#  admin guard helper function
-#=======================================
 
 def admin_required():
 
@@ -187,25 +181,16 @@ def cross_shift_faculty_overlap_exists(cursor, faculty_id, shift, day_order, per
     return cursor.fetchone() is not None
 
 # faculty_shift is the canonical shift membership table; faculty.shift is legacy metadata.
-#=======================================
-#  faculty guard helper function
-#=======================================
 
 def faculty_required():
 
     return "faculty_id" in session
 
-#=======================================
-#  student guard helper function
-#=======================================
 
 def student_required():
 
     return "student_id" in session
 
-#=======================================
-#  database-error response helper
-#=======================================
 
 def database_error_response():
 
@@ -266,10 +251,8 @@ def check_subject_weekly_limit(cursor, subject_id, shift, exclude_timetable_id=N
     return {"used": used, "allowed": allowed, "remaining": max(0, allowed - used)}
 
 
-# =========================================================================================================================
 # Phase 2 authentication, validation, and response hardening
 # Requires PHASE2_MIGRATION.sql to be applied to the target database first.
-# =========================================================================================================================
 
 LOGIN_MAX_FAILURES = 5
 LOGIN_LOCK_MINUTES = 15
@@ -555,17 +538,10 @@ def validate_authenticated_session():
     return None
 
 
-# =========================================================================================================================
-#                                               Index
-# =========================================================================================================================
 @app.route("/")
 def home():
     return render_template("index.html")
 
-
-# =========================================================================================================================
-#                                               Admin Login
-# =========================================================================================================================
 
 @app.route("/admin_login")
 def admin_login():
@@ -630,9 +606,6 @@ def select_shift():
         "admin/shift_selection.html"
     )
 
-#=========================================================================================================================
-#                                               shift-saving route
-#=========================================================================================================================
 
 @app.route("/set_admin_shift", methods=["POST"])
 def set_admin_shift():
@@ -665,9 +638,6 @@ def set_admin_shift():
 
     })
 
-#=========================================================================================================================
-#                                               get admin shift
-#=========================================================================================================================
 
 @app.route("/get_admin_shift")
 def get_admin_shift():
@@ -691,9 +661,6 @@ def get_admin_shift():
         "shift": shift
     })
 
-# =========================================================================================================================
-#                                               Dashboard
-# =========================================================================================================================
 
 @app.route("/dashboard")
 def dashboard():
@@ -754,9 +721,6 @@ def dashboard_count():
 
     })
 
-# =========================================================================================================================
-#                                               Login out
-# =========================================================================================================================
 @app.route("/logout", methods=["POST"])
 def logout():
     account_id = session.get("admin_user_id") or session.get("faculty_id") or session.get("student_id")
@@ -826,10 +790,6 @@ def change_password():
             conn.close()
 
 
-# =========================================================================================================================
-#                                               Faculty Module
-# =========================================================================================================================
-
 @app.route("/faculty")
 def faculty():
 
@@ -841,8 +801,6 @@ def faculty():
 
     return render_template("admin/faculty.html", admin_shift=session["admin_shift"])
 
-
-# Get Faculty
 
 @app.route("/get_faculty")
 def get_faculty():
@@ -1206,10 +1164,6 @@ def delete_faculty(id):
     return jsonify({"message": "Faculty removed from the active shift successfully."})
 
 
-# ===========================================================================================================================
-#                                                   Subject Module
-# ===========================================================================================================================
-
 @app.route("/subject")
 def subject():
 
@@ -1221,8 +1175,6 @@ def subject():
 
     return render_template("admin/subject.html", admin_shift=session["admin_shift"])
 
-
-# Get All Subjects
 
 @app.route("/get_subject")
 def get_subject():
@@ -1248,8 +1200,6 @@ def get_subject():
 
     return jsonify(data)
 
-
-# Add Subject
 
 @app.route("/add_subject", methods=["POST"])
 def add_subject():
@@ -1312,7 +1262,6 @@ def add_subject():
         if faculty_error:
             return jsonify({"message": faculty_error}), 400
 
-    # duplicate check subject_id
 
         cursor.execute("""
             SELECT subject_id
@@ -1384,8 +1333,6 @@ def add_subject():
     return jsonify({"message":"Subject Added Successfully"})
 
 
-# Update Subject
-
 @app.route("/update_subject/<int:id>", methods=["PUT"])
 def update_subject(id):
 
@@ -1447,7 +1394,6 @@ def update_subject(id):
         if faculty_error:
             return jsonify({"message": faculty_error}), 400
 
-# duplicate check subject_id
 
         cursor.execute("""
             SELECT subject_id
@@ -1532,8 +1478,6 @@ def update_subject(id):
 
     return jsonify({"message":"Subject Updated Successfully"})
 
-
-# Delete Subject
 
 @app.route("/delete_subject/<int:id>", methods=["DELETE"])
 def delete_subject(id):
@@ -1626,10 +1570,6 @@ def delete_subject(id):
     return jsonify({"message":"Subject Deleted Successfully"})
 
 
-# ==========================================================================================================================
-#                                                       Classroom Module
-# ==========================================================================================================================
-
 @app.route("/classroom")
 def classroom():
 
@@ -1641,8 +1581,6 @@ def classroom():
 
     return render_template("admin/classroom.html", admin_shift=session["admin_shift"])
 
-
-# Get All Classrooms
 
 @app.route("/get_room")
 def get_room():
@@ -1668,8 +1606,6 @@ def get_room():
 
     return jsonify(data)
 
-
-# Add Classroom
 
 @app.route("/add_room", methods=["POST"])
 def add_room():
@@ -1763,8 +1699,6 @@ def add_room():
 
     return jsonify({"message":"Room Added Successfully"})
 
-
-# Update Classroom
 
 @app.route("/update_room/<int:id>", methods=["PUT"])
 def update_room(id):
@@ -1868,8 +1802,6 @@ def update_room(id):
     return jsonify({"message":"Room Updated Successfully"})
 
 
-# Delete Classroom
-
 @app.route("/delete_room/<int:id>", methods=["DELETE"])
 def delete_room(id):
 
@@ -1960,9 +1892,6 @@ def delete_room(id):
 
     return jsonify({"message":"Room Deleted Successfully"})
 
-# ==========================================================================================================================
-#                                                Department Timetable
-# ==========================================================================================================================
 
 @app.route("/department_timetable")
 def department_timetable():
@@ -1976,12 +1905,6 @@ def department_timetable():
 
     return render_template("admin/department_timetable.html")
 
-#Get Timetable
-
-
-# =========================================================================================================================
-#                                               Smart Timetable
-# =========================================================================================================================
 
 @app.route("/smart_timetable")
 def smart_timetable():
@@ -2051,10 +1974,6 @@ def generate_smart_timetable_api():
         cursor = conn.cursor()
 
 
-        # -----------------------------------------------------
-        # Active academic settings
-        # -----------------------------------------------------
-
         cursor.execute("""
             SELECT
                 academic_year,
@@ -2108,10 +2027,6 @@ def generate_smart_timetable_api():
                 "timetable": []
             }), 400
 
-
-        # -----------------------------------------------------
-        # Subjects + faculty
-        # -----------------------------------------------------
 
         subjects = []
 
@@ -2187,10 +2102,6 @@ def generate_smart_timetable_api():
             }), 400
 
 
-        # -----------------------------------------------------
-        # Classrooms
-        # -----------------------------------------------------
-
         cursor.execute("""
             SELECT
                 room_id,
@@ -2264,11 +2175,8 @@ def generate_smart_timetable_api():
             }), 400
 
 
-        # -----------------------------------------------------
         # Reserve resources used by the opposite shift during the
         # real-time overlap: Shift I P5 (13:10-14:05) overlaps
-        # Shift II P1 (13:10-14:00).
-        # -----------------------------------------------------
 
         other_shift = "Shift II" if shift == "Shift I" else "Shift I"
         generated_overlap_period = 5 if shift == "Shift I" else 1
@@ -2333,10 +2241,8 @@ def generate_smart_timetable_api():
             if room_id not in (None, ""):
                 reserved_overlap_room_slots.add((room_id, day_order))
 
-        # -----------------------------------------------------
         # Generate with opposite-shift overlap reservations already
         # enforced by the solver, rather than blocking only at Replace.
-        # -----------------------------------------------------
 
         result = generate_smart_timetable(
             classes=classes,
@@ -2393,11 +2299,6 @@ def generate_smart_timetable_api():
             conn.close()
 
 
-
-# =========================================================================================================================
-#                                      Smart -> Manual Timetable Replacement
-# =========================================================================================================================
-
 @app.route("/replace_smart_timetable", methods=["POST"])
 def replace_smart_timetable_api():
 
@@ -2438,9 +2339,6 @@ def replace_smart_timetable_api():
         conn = get_connection()
         cursor = conn.cursor()
 
-        # -----------------------------------------------------
-        # Active academic settings
-        # -----------------------------------------------------
 
         cursor.execute("""
             SELECT
@@ -2544,9 +2442,7 @@ def replace_smart_timetable_api():
             for class_name in classes
         ]
 
-        # -----------------------------------------------------
         # Load authoritative subject + faculty data
-        # -----------------------------------------------------
 
         subject_map = {}
         expected_counts = {}
@@ -2607,9 +2503,6 @@ def replace_smart_timetable_api():
 
                 expected_counts[(class_name, semester, subject_id)] = weekly_periods
 
-        # -----------------------------------------------------
-        # Load authoritative classroom mapping
-        # -----------------------------------------------------
 
         cursor.execute("""
             SELECT
@@ -2678,9 +2571,7 @@ def replace_smart_timetable_api():
                 "replaced_count": 0
             }), 400
 
-        # -----------------------------------------------------
         # Validate the generated timetable before modifying data
-        # -----------------------------------------------------
 
         class_slots = set()
         faculty_slots = set()
@@ -2981,12 +2872,10 @@ def replace_smart_timetable_api():
                         "replaced_count": 0
                     }), 400
 
-        # -----------------------------------------------------
         # Check overlapping time between shifts before replacing.
         # Shift I Period 5 (13:10-14:05) overlaps Shift II Period 1
         # (13:10-14:00). Validate generated entries against existing
         # active-semester rows in the opposite shift before any deletion.
-        # -----------------------------------------------------
 
         other_shift = "Shift II" if shift == "Shift I" else "Shift I"
         generated_overlap_period = 5 if shift == "Shift I" else 1
@@ -3099,12 +2988,9 @@ def replace_smart_timetable_api():
                         "replaced_count": 0
                     }), 400
 
-        # -----------------------------------------------------
-        # Atomic replacement transaction.
         # All affected tables now use InnoDB, so the original
         # timetable is restored automatically if any delete or insert
         # fails before the transaction commits.
-        # -----------------------------------------------------
 
         conn.begin()
 
@@ -3237,10 +3123,6 @@ def replace_smart_timetable_api():
             conn.close()
 
 
-# =========================================================================================================================
-#                                               Department Timetable
-# =========================================================================================================================
-
 @app.route("/get_timetable")
 def get_timetable():
 
@@ -3317,8 +3199,6 @@ def get_timetable():
     return jsonify(data)
 
 
-#Add Timetable (Duplicate Check)
-
 @app.route("/add_timetable", methods=["POST"])
 def add_timetable():
 
@@ -3375,8 +3255,6 @@ def add_timetable():
         cursor = conn.cursor()
 
 
-    #subject conflict
-
         cursor.execute("""
             SELECT subject_id
             FROM subject
@@ -3422,7 +3300,6 @@ def add_timetable():
         ):
             return jsonify({"message": "Selected classroom does not belong to the active shift."}), 400
 
-    # Faculty Conflict
 
         if data.get("faculty_id") not in (None, ""):
 
@@ -3471,7 +3348,6 @@ def add_timetable():
                     "message": "Faculty is already assigned during the overlapping period in the other shift."
                 }), 409
 
-    # Room Conflict
 
         if data.get("room_id") not in (None, ""):
 
@@ -3509,7 +3385,6 @@ def add_timetable():
                     "message": "Room already occupied."
                 }), 409
 
-        # Department / Semester Slot Conflict
 
         sql = """
         SELECT timetable_id
@@ -3543,7 +3418,6 @@ def add_timetable():
                     "This department/semester already has a class scheduled in this slot."
             }), 409
 
-    #insert timetable
 
         sql = """
         INSERT INTO department_timetable
@@ -3617,9 +3491,6 @@ def add_timetable():
     })
 
 
-
-# Update Timetable
-
 @app.route("/update_timetable/<int:id>", methods=["PUT"])
 def update_timetable(id):
 
@@ -3670,8 +3541,6 @@ def update_timetable(id):
         cursor = conn.cursor()
 
 
-    #subject conflict
-
         cursor.execute("""
             SELECT subject_id
             FROM subject
@@ -3717,7 +3586,6 @@ def update_timetable(id):
         ):
             return jsonify({"message": "Selected classroom does not belong to the active shift."}), 400
 
-    # Faculty Conflict
 
         if data.get("faculty_id") not in (None, ""):
 
@@ -3766,7 +3634,6 @@ def update_timetable(id):
                     "message": "Faculty is already assigned during the overlapping period in the other shift."
                 }), 409
 
-    # Room Conflict
 
         if data.get("room_id") not in (None, ""):
 
@@ -3805,7 +3672,6 @@ def update_timetable(id):
                     "message": "Room already occupied."
                 }), 409
 
-        # Department / Semester Slot Conflict
 
         sql = """
         SELECT timetable_id
@@ -3840,8 +3706,6 @@ def update_timetable(id):
                     "This department/semester already has a class scheduled in this slot."
             }), 409
 
-
-        # Update Timetable
 
         sql = """
         UPDATE department_timetable
@@ -3917,7 +3781,6 @@ def update_timetable(id):
         "message": "Timetable Updated Successfully"
     })
 
-# Delete Timetable
 
 @app.route("/delete_timetable/<int:id>", methods=["DELETE"])
 def delete_timetable(id):
@@ -3993,10 +3856,6 @@ def delete_timetable(id):
     })
 
 
-# ==========================================================================================================================
-#                                                   Exam Timetable
-# ==========================================================================================================================
-
 @app.route("/exam_timetable")
 def exam_timetable():
 
@@ -4009,7 +3868,6 @@ def exam_timetable():
 
     return render_template("admin/exam_timetable.html")
 
-#Get Exam
 
 @app.route("/get_exam")
 def get_exam():
@@ -4078,11 +3936,9 @@ def get_exam():
 
     for row in data:
 
-        # Date -> YYYY-MM-DD
         if row["exam_date"] is not None:
             row["exam_date"] = str(row["exam_date"])
 
-        # Start Time
         if isinstance(row["start_time"], timedelta):
             seconds = int(row["start_time"].total_seconds())
             h = seconds // 3600
@@ -4091,7 +3947,6 @@ def get_exam():
         else:
             row["start_time"] = str(row["start_time"])[:5]
 
-        # End Time
         if isinstance(row["end_time"], timedelta):
             seconds = int(row["end_time"].total_seconds())
             h = seconds // 3600
@@ -4105,8 +3960,6 @@ def get_exam():
 
     return jsonify(data)
 
-
-# Get Exam Subjects by Department + Semester
 
 @app.route("/get_exam_subjects")
 def get_exam_subjects():
@@ -4155,7 +4008,6 @@ def get_exam_subjects():
 
     return jsonify(data)
 
-#Add Exam
 
 @app.route("/add_exam",methods=["POST"])
 def add_exam():
@@ -4371,10 +4223,6 @@ def delete_exam(id):
     return jsonify({"message":"Deleted Successfully"})
 
 
-#==========================================================================================================================
-#                                                   Student Module
-#==========================================================================================================================
-
 @app.route("/student")
 def student():
 
@@ -4386,8 +4234,6 @@ def student():
 
     return render_template("admin/student.html", admin_shift=session["admin_shift"])
 
-
-# Get All Students
 
 @app.route("/get_student")
 def get_student():
@@ -4424,8 +4270,6 @@ def get_student():
 
     return jsonify(data)
 
-
-# Add Student
 
 @app.route("/add_student", methods=["POST"])
 def add_student():
@@ -4468,7 +4312,6 @@ def add_student():
     if not str(student_name or "").strip() or len(str(student_name).strip()) > 100:
         return jsonify({"message": "Student name is required and must not exceed 100 characters."}), 400
 
-    # Validation
 
     if not register_number:
         return jsonify({
@@ -4490,8 +4333,6 @@ def add_student():
             "message": "Semester is required."
         })
 
-
-    # Validate Shift
 
     if shift not in ("Shift I", "Shift II"):
 
@@ -4527,8 +4368,6 @@ def add_student():
         cursor = conn.cursor()
 
 
-        # Check duplicate register number
-
         cursor.execute("""
             SELECT student_id
             FROM student
@@ -4551,7 +4390,6 @@ def add_student():
 
         password_hash = generate_password_hash(initial_password)
 
-        # Insert student
 
         cursor.execute("""
             INSERT INTO student
@@ -4616,7 +4454,6 @@ def add_student():
         "message": "Student account created successfully. Use the configured student initial password; the student must change it at first login."
     })
 
-# Update Student
 
 @app.route("/update_student/<int:id>", methods=["PUT"])
 def update_student(id):
@@ -4659,7 +4496,6 @@ def update_student(id):
     if not str(student_name or "").strip() or len(str(student_name).strip()) > 100:
         return jsonify({"message": "Student name is required and must not exceed 100 characters."}), 400
 
-    # Validation
 
     if not register_number:
         return jsonify({
@@ -4681,8 +4517,6 @@ def update_student(id):
             "message": "Semester is required."
         })
 
-
-    # Validate Shift
 
     if shift not in ("Shift I", "Shift II"):
 
@@ -4715,9 +4549,6 @@ def update_student(id):
         cursor = conn.cursor()
 
 
-        # Check duplicate register number
-        # Exclude current student
-
         cursor.execute("""
             SELECT student_id
             FROM student
@@ -4735,8 +4566,6 @@ def update_student(id):
                 "message": "Register Number already exists."
             }), 409
 
-
-        # Update student
 
         cursor.execute("""
             UPDATE student
@@ -4803,7 +4632,6 @@ def update_student(id):
         "message": "Student Updated Successfully"
     })
 
-# Delete Student
 
 @app.route("/delete_student/<int:id>", methods=["DELETE"])
 def delete_student(id):
@@ -4877,10 +4705,6 @@ def delete_student(id):
     })
 
 
-#=========================================================================================================================
-#                                                    report
-#=========================================================================================================================
-
 @app.route("/reports")
 def reports():
 
@@ -4889,10 +4713,6 @@ def reports():
         return redirect("/admin_login")
 
     return render_template("admin/reports.html")
-
-#========================================================================================================================
-#                                              department time table
-#========================================================================================================================
 
 
 @app.route("/report")
@@ -4974,7 +4794,6 @@ def get_report():
 
     return jsonify(data)
 
-# report acadamic setting
 
 @app.route("/get_active_settings")
 def get_active_settings():
@@ -5009,15 +4828,12 @@ def get_active_settings():
     if not data:
 
         return jsonify({
-            # "academic_year": "2026-2027",
-            # "semester_type": "Odd"
             "academic_year": "",
             "semester_type": ""
         })
 
     return jsonify(data)
 
-#academic setting
 
 @app.route("/save_active_settings", methods=["POST"])
 def save_active_settings():
@@ -5058,7 +4874,6 @@ def save_active_settings():
 
         if existing:
 
-            # Update existing settings row
             cursor.execute("""
                 UPDATE academic_settings
                 SET
@@ -5073,7 +4888,6 @@ def save_active_settings():
 
         else:
 
-            # Create first settings row
             cursor.execute("""
                 INSERT INTO academic_settings
                 (
@@ -5129,11 +4943,6 @@ def save_active_settings():
         "message": "Settings Updated"
     })
 
-#exam time table
-
-#============================================================================================================================
-#                                                       Exam Report
-#===========================================================================================================================
 
 @app.route("/exam_report")
 def exam_report():
@@ -5166,10 +4975,6 @@ def get_exam_report():
     cursor = conn.cursor()
 
 
-    # =========================================
-    # Odd / Even Semester Filter
-    # =========================================
-
     if semester_type == "Odd":
 
         semesters = [1, 3, 5]
@@ -5187,10 +4992,6 @@ def get_exam_report():
         ["%s"] * len(semesters)
     )
 
-
-    # =========================================
-    # Exam Report Query
-    # =========================================
 
     sql = f"""
         SELECT
@@ -5247,10 +5048,6 @@ def get_exam_report():
     data = cursor.fetchall()
 
 
-    # =========================================
-    # Format Time
-    # =========================================
-
     for row in data:
 
         if row["start_time"]:
@@ -5286,59 +5083,10 @@ def get_exam_report():
 
     return jsonify(data)
 
-# ====================================================================================================================
-#                                                  Faculty Login
-# ====================================================================================================================
 
 @app.route("/faculty_login")
 def faculty_login():
     return render_template("faculty/faculty_login.html")
-
-# @app.route("/faculty_login_check", methods=["POST"])
-# def faculty_login_check():
-
-#     data = request.json
-
-#     phone = data.get("phone")
-#     password = data.get("password")
-
-#     conn = get_connection()
-#     cursor = conn.cursor()
-
-#     sql = """
-#     SELECT *
-#     FROM faculty
-#     WHERE phone=%s
-#     """
-
-#     cursor.execute(sql, (phone,))
-#     faculty = cursor.fetchone()
-
-#     cursor.close()
-#     conn.close()
-
-#     if not faculty:
-#         return jsonify({
-#             "status": "failed",
-#             "message": "Invalid Phone Number or Password"
-#         })
-
-#     if not faculty["password"] or not check_password_hash(
-#         faculty["password"],
-#         password
-#     ):
-#         return jsonify({
-#             "status": "failed",
-#             "message": "Invalid Phone Number or Password"
-#         })
-
-#     session["faculty_id"] = faculty["faculty_id"]
-#     session["faculty_name"] = faculty["faculty_name"]
-#     session["department"] = faculty["department"]
-
-#     return jsonify({
-#         "status": "success"
-#     })
 
 @app.route("/faculty_login_check", methods=["POST"])
 def faculty_login_check():
@@ -5389,10 +5137,6 @@ def faculty_login_check():
             conn.close()
 
 
-# ====================================================================================================================
-#                                                  Faculty Dashboard
-# ====================================================================================================================
-
 @app.route("/faculty_dashboard")
 def faculty_dashboard():
 
@@ -5436,9 +5180,6 @@ def get_faculty_dashboard():
 
     return jsonify(data)
 
-# ====================================================================================================================
-#                                                  Faculty Timetable
-# ====================================================================================================================
 
 @app.route("/faculty_timetable")
 def faculty_timetable():
@@ -5448,7 +5189,6 @@ def faculty_timetable():
 
     return render_template("faculty/faculty_timetable.html")
 
-# Faculty Timetable Data
 
 @app.route("/get_faculty_timetable")
 def get_faculty_timetable():
@@ -5555,9 +5295,6 @@ def get_faculty_timetable():
 
     return jsonify(data)
 
-# ====================================================================================================================
-#                                                  Faculty Exam Duty
-# ====================================================================================================================
 
 @app.route("/faculty_exam_duty")
 def faculty_exam_duty():
@@ -5644,9 +5381,6 @@ ORDER BY e.exam_date, e.shift
 
     return jsonify(data)
 
-# ====================================================================================================================
-#                                                  Faculty Profile Page
-# ====================================================================================================================
 
 @app.route("/faculty_profile")
 def faculty_profile():
@@ -5656,7 +5390,6 @@ def faculty_profile():
 
     return render_template("faculty/faculty_profile.html")
 
-# Get Faculty Profile
 
 @app.route("/get_faculty_profile")
 def get_faculty_profile():
@@ -5689,10 +5422,6 @@ def get_faculty_profile():
 
     return jsonify(data)
 
-
-# ====================================================================================================================
-#                                                  Student Login
-# ====================================================================================================================
 
 @app.route("/student_login")
 def student_login():
@@ -5781,14 +5510,10 @@ def get_student_shift():
 
     })
 
-# ====================================================================================================================
-#                                                  Student Dashboard
-# ====================================================================================================================
 
 @app.route("/student_dashboard")
 def student_dashboard():
 
-    # Check student login
     if "student_id" not in session:
 
         return redirect("/student_login")
@@ -5796,13 +5521,9 @@ def student_dashboard():
     return render_template("student/dashboard.html")
 
 
-# Student Dashboard API
-
-
 @app.route("/get_student_dashboard")
 def get_student_dashboard():
 
-    # Check student login
     if not student_required():
 
         return jsonify({
@@ -5828,9 +5549,6 @@ def get_student_dashboard():
 
     })
 
-#========================================================================================================================
-#                                                  Student Logout
-#=======================================================================================================================
 
 @app.route("/student_logout", methods=["POST"])
 def student_logout():
@@ -5853,10 +5571,6 @@ def student_logout():
     return redirect("/")
 
 
-# ====================================================================================================================
-#                                                  Student Timetable Page
-# ====================================================================================================================
-
 @app.route("/student_timetable")
 def student_timetable():
 
@@ -5866,7 +5580,6 @@ def student_timetable():
 
     return render_template("student/student_timetable.html")
 
-# Get Student Timetable
 
 @app.route("/get_student_timetable")
 def get_student_timetable():
@@ -5879,7 +5592,6 @@ def get_student_timetable():
     if not shift:
         return jsonify([])
 
-    # Check student login
     if "student_id" not in session:
 
         return jsonify({
@@ -5902,7 +5614,6 @@ def get_student_timetable():
 
     semester = int(semester)
 
-    # Find Timetable Department
 
     if department == "BCA":
 
@@ -5949,9 +5660,6 @@ def get_student_timetable():
     cursor = conn.cursor()
 
 
-
-    # Get Active Academic Settings
-
     cursor.execute("""
         SELECT
             academic_year,
@@ -5963,8 +5671,6 @@ def get_student_timetable():
 
     settings = cursor.fetchone()
 
-
-    # Get Student Timetable
 
     sql = """
     SELECT
@@ -6056,10 +5762,6 @@ def get_student_timetable():
     })
 
 
-# ====================================================================================================================
-#                                           Student Exam Timetable Page
-# ====================================================================================================================
-
 @app.route("/student_exam_timetable")
 def student_exam_timetable():
 
@@ -6071,7 +5773,6 @@ def student_exam_timetable():
         "student/student_exam_timetable.html"
     )
 
-# Get Student Exam Timetable
 
 @app.route("/get_student_exam_timetable")
 def get_student_exam_timetable():
@@ -6084,7 +5785,6 @@ def get_student_exam_timetable():
     if not student_shift:
         return jsonify([])
 
-    # Check student login
     if "student_id" not in session:
 
         return jsonify({
@@ -6107,10 +5807,6 @@ def get_student_exam_timetable():
 
 
     semester = int(semester)
-
-
-
-    # Convert Student Department
 
 
     if department == "BCA":
@@ -6158,8 +5854,6 @@ def get_student_exam_timetable():
     cursor = conn.cursor()
 
 
-    # Active Academic Settings
-
     cursor.execute("""
         SELECT
             academic_year,
@@ -6171,7 +5865,6 @@ def get_student_exam_timetable():
 
     settings = cursor.fetchone()
 
-    # Exam Timetable
 
     sql = """
     SELECT
@@ -6285,9 +5978,6 @@ def get_student_exam_timetable():
 
     })
 
-# ====================================================================================================================
-#                                               Student Profile
-# ====================================================================================================================
 
 @app.route("/student_profile")
 def student_profile():

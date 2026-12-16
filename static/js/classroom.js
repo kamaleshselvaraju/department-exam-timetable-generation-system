@@ -13,7 +13,6 @@ window.onload = function () {
 
 };
 
-// Load all classrooms
 function loadRoom() {
     fetch("/get_room")
         .then(res => res.json())
@@ -35,7 +34,6 @@ function loadRoom() {
         .catch(error => console.error("Classroom loading error:", error));
 }
 
-// Save
 function saveRoom() {
 
     fetch("/add_room", {
@@ -74,7 +72,6 @@ function saveRoom() {
 
 }
 
-// Select
 function selectRoom(id, number, name, type, capacity) {
 
     selectedId = id;
@@ -89,7 +86,6 @@ function selectRoom(id, number, name, type, capacity) {
 
 }
 
-// Update
 function updateRoom() {
 
     fetch("/update_room/" + selectedId, {
@@ -128,7 +124,6 @@ function updateRoom() {
 
 }
 
-// Delete
 function deleteRoom() {
 
     fetch("/delete_room/" + selectedId, {
@@ -151,9 +146,6 @@ function deleteRoom() {
 
 }
 
-//=========================================
-// Search Classroom
-//=========================================
 
 function searchClassroom() {
 
@@ -180,7 +172,6 @@ function searchClassroom() {
 
 }
 
-// Clear
 function clearForm() {
 
     selectedId = "";

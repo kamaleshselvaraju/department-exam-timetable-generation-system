@@ -280,9 +280,6 @@ function loadFaculty() {
 
 }
 
-//=========================================
-// Search Subject
-//=========================================
 
 function searchSubject() {
 

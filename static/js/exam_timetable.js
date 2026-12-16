@@ -4,9 +4,6 @@ function escapeHtml(value) {
 
 let selectedId = "";
 
-// ===============================
-// Page Load
-// ===============================
 
 window.onload = function () {
 
@@ -33,10 +30,6 @@ window.onload = function () {
     document.getElementById("search").addEventListener("keyup", searchExam);
 
 };
-
-// ===============================
-// Current Shift
-// ===============================
 
 
 function loadCurrentShift() {
@@ -70,9 +63,6 @@ function loadCurrentShift() {
 
 }
 
-// ===============================
-// Semester
-// ===============================
 
 function loadSemester() {
 
@@ -129,9 +119,6 @@ function loadSemester() {
 
 }
 
-// ===============================
-// Subject
-// ===============================
 
 function loadSubjects() {
 
@@ -144,11 +131,9 @@ function loadSubjects() {
     let subject =
         document.getElementById("subject");
 
-    // Clear subject dropdown
     subject.innerHTML =
         "<option value=''>Select Subject</option>";
 
-    // Department or semester not selected
     if (department === "" || semester === "") {
         return;
     }
@@ -189,9 +174,6 @@ function loadSubjects() {
 
 }
 
-// ===============================
-// Faculty
-// ===============================
 
 function loadFaculty() {
 
@@ -217,9 +199,6 @@ function loadFaculty() {
 
 }
 
-// ===============================
-// Room
-// ===============================
 
 function loadRooms() {
 
@@ -245,9 +224,6 @@ function loadRooms() {
 
 }
 
-// ===============================
-// Load Exam
-// ===============================
 
 function loadExam() {
     fetch("/get_exam")
@@ -287,9 +263,6 @@ function loadExam() {
         .catch(error => console.error("Exam loading error:", error));
 }
 
-// ===============================
-// Save
-// ===============================
 
 function saveExam() {
 
@@ -334,10 +307,6 @@ function saveExam() {
 }
 
 
-// ===============================
-// Select Exam
-// ===============================
-
 async function selectExam(
     id,
     academicYear,
@@ -368,50 +337,37 @@ async function selectExam(
     document.getElementById("department").value =
         dept;
 
-    // Load semester options
     loadSemester();
 
-    // Select semester
     document.getElementById("semester").value =
         sem;
 
     // Load subjects and wait until they finish
     await loadSubjects();
 
-    // Set subject
     document.getElementById("subject").value =
         subject;
 
-    // Date
     document.getElementById("exam_date").value =
         date || "";
 
-    // Session
     document.getElementById("session").value =
         session || "";
 
-    // Start time
     document.getElementById("start_time").value =
         start ? start.substring(0, 5) : "";
 
-    // End time
     document.getElementById("end_time").value =
         end ? end.substring(0, 5) : "";
 
-    // Room
     document.getElementById("room").value =
         room || "";
 
-    // Invigilator
     document.getElementById("faculty").value =
         faculty || "";
 
 }
 
-
-// ===============================
-// Update Exam
-// ===============================
 
 function updateExam() {
 
@@ -480,45 +436,6 @@ function updateExam() {
 }
 
 
-// ===============================
-// Delete
-// ===============================
-
-// function deleteExam() {
-
-//     if (selectedId == "") {
-
-//         alert("Select an Exam");
-
-//         return;
-
-//     }
-
-//     fetch("/delete_exam/" + selectedId, {
-
-//         method: "DELETE"
-
-//     })
-
-//         .then(res => res.json())
-
-//         .then(data => {
-
-//             alert(data.message);
-
-//             loadExam();
-
-//             clearForm();
-
-//         });
-
-// }
-
-
-//===============================
-// Delete Examination
-//===============================
-
 async function deleteExam() {
 
     const id = String(selectedId ?? "").trim();
@@ -585,10 +502,6 @@ async function deleteExam() {
 }
 
 
-// ===============================
-// Clear
-// ===============================
-
 function clearForm() {
 
     selectedId = "";
@@ -616,9 +529,6 @@ function clearForm() {
     document.getElementById("faculty").selectedIndex = 0;
 
 }
-// ===============================
-// Search
-// ===============================
 
 function searchExam() {
 

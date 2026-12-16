@@ -10,8 +10,6 @@ body {
     overflow-x: hidden;
 }
 
-/* ================= HEADER ================= */
-
 header {
     position: fixed;
     top: 0;
@@ -27,10 +25,6 @@ header {
     z-index: 1000;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
-
-
-
-/* ================= SIDEBAR ================= */
 
 .sidebar {
     width: 220px;
@@ -52,11 +46,6 @@ header {
     background: #06b6d4;
 }
 
-
-/* =========================
-   Main Content
-   ========================= */
-
 .main {
 
     margin-left: 235px;
@@ -72,11 +61,6 @@ header {
     margin-bottom: 25px;
 
 }
-
-
-/* =========================
-   Form
-   ========================= */
 
 .form-container {
 
@@ -138,11 +122,6 @@ header {
 
 }
 
-
-/* =========================
-   Buttons
-   ========================= */
-
 .button-container {
 
     grid-column: 1 / -1;
@@ -203,11 +182,6 @@ header {
 
 }
 
-
-/* =========================
-   Search
-   ========================= */
-
 .search-container {
 
     margin: 25px 0;
@@ -229,11 +203,6 @@ header {
     font-size: 15px;
 
 }
-
-
-/* =========================
-   Table
-   ========================= */
 
 .table-container {
 
@@ -295,11 +264,6 @@ tbody tr:hover {
 
 }
 
-
-/* =========================
-   Scrollbar
-   ========================= */
-
 ::-webkit-scrollbar {
 
     width: 9px;
@@ -327,11 +291,6 @@ tbody tr:hover {
     background: #475569;
 
 }
-
-
-/* =========================
-   Responsive
-   ========================= */
 
 @media (max-width: 900px) {
 

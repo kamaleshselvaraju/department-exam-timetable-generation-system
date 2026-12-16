@@ -108,34 +108,7 @@ function loadFacultyTimetable() {
 
                 for (let period = 1; period <= 5; period++) {
 
-                //     let record = data.find(item =>
 
-                //         Number(item.day_order) == day &&
-                //         Number(item.period_no) == period
-
-                //     );
-
-                //     if (record) {
-
-                //         html += `
-                // <td>
-
-                //     <strong>${escapeHtml(record.subject_name)}</strong>
-
-                //     <br><br>
-
-                //     CLASS : ${escapeHtml(record.class_name)}
-
-                // </td>
-                //  `;
-
-                //     }
-
-                //     else {
-
-                //         html += "<td></td>";
-
-                //     }
                 let records = data.filter(item =>
 
                     Number(item.day_order) == day &&

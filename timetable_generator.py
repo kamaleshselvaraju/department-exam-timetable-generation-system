@@ -12,10 +12,6 @@ PERIODS = [1, 2, 3, 4, 5]
 SAFE_SEEDS = [3, 4, 5, 6, 9, 10, 12, 14, 15, 17, 18, 20]
 
 
-# ============================================================
-# Lab Subject Identification
-# ============================================================
-
 PRACTICAL_CODES = {
     "23MCA2P9",
     "23MCA2GP2",
@@ -46,10 +42,6 @@ def is_lab_subject(subject_name, subject_code):
     return False
 
 
-# ============================================================
-# Class -> Classroom Mapping
-# ============================================================
-
 CLASSROOM_MAP = {
     "BCA1": "I BCA",
     "BCA2": "II BCA",
@@ -57,11 +49,6 @@ CLASSROOM_MAP = {
     "MCA1": "I MCA",
     "MCA2": "II MCA",
 }
-
-
-# ============================================================
-# Shift Validation
-# ============================================================
 
 
 def valid_class_for_shift(class_name, shift):
@@ -87,11 +74,6 @@ def valid_class_for_shift(class_name, shift):
     return False
 
 
-# ============================================================
-# Slot Creation
-# ============================================================
-
-
 def create_slots():
 
     return [
@@ -99,11 +81,6 @@ def create_slots():
         for day in DAYS
         for period in PERIODS
     ]
-
-
-# ============================================================
-# Room Selection
-# ============================================================
 
 
 def get_room_id(
@@ -123,11 +100,6 @@ def get_room_id(
         return None
 
     return classroom_ids.get(class_room_name)
-
-
-# ============================================================
-# Occurrence Creation
-# ============================================================
 
 
 def build_occurrences(subjects):
@@ -162,11 +134,6 @@ def build_occurrences(subjects):
             })
 
     return occurrences
-
-
-# ============================================================
-# Constraint Helpers
-# ============================================================
 
 
 def subject_daily_limit(weekly_periods):
@@ -260,11 +227,6 @@ def room_has_slot(
     ) in room_slots
 
 
-# ============================================================
-# Global Constraint-Based Solver
-# ============================================================
-
-
 def solve(
     occurrences,
     assignments,
@@ -331,9 +293,7 @@ def solve(
             subject_id
         )
 
-        # ----------------------------------------------------
         # Keep every active class represented on Day I-VI.
-        # ----------------------------------------------------
 
         unused_class_days = (
             set(DAYS)
@@ -569,11 +529,6 @@ def solve(
     return backtrack(0), search_state
 
 
-# ============================================================
-# Final Validation
-# ============================================================
-
-
 def validate_timetable(assignments):
 
     class_slots = set()
@@ -647,9 +602,7 @@ def validate_timetable(assignments):
             (row["class_name"], row["semester"])
         ].add(row["day_order"])
 
-    # --------------------------------------------------------
     # Weekly period, spread and non-consecutive validation
-    # --------------------------------------------------------
 
     checked_subjects = set()
 
@@ -710,9 +663,7 @@ def validate_timetable(assignments):
                         f"to consecutive periods on Day {day}."
                     )
 
-    # --------------------------------------------------------
     # All six day orders for active classes
-    # --------------------------------------------------------
 
     class_totals = Counter()
 
@@ -732,12 +683,6 @@ def validate_timetable(assignments):
                 )
 
     return True, "Timetable is valid."
-
-
-# ============================================================
-# Main Generator
-# ============================================================
-
 
 
 def generate_smart_timetable(
@@ -867,9 +812,7 @@ def generate_smart_timetable(
                 "timetable": []
             }
 
-    # ------------------------------------------------------------
     # Schedule the most constrained classes first.
-    # ------------------------------------------------------------
     faculty_class_load = Counter()
     for subject in prepared_subjects:
         faculty_id = subject.get("faculty_id")
@@ -1165,9 +1108,7 @@ def generate_smart_timetable(
 
         return class_result, nodes
 
-    # ------------------------------------------------------------
     # Bounded randomized attempts for the whole schedule.
-    # ------------------------------------------------------------
     schedule_start = time.monotonic()
     max_total_seconds = 8.0
     best_message = (

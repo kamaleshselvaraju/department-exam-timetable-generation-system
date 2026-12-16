@@ -14,11 +14,6 @@ body {
 
 }
 
-
-/* =========================
-   Header
-   ========================= */
-
 header {
 
     position: fixed;
@@ -64,11 +59,6 @@ header h3 {
     font-size: 20px;
 
 }
-
-
-/* =========================
-   Sidebar
-   ========================= */
 
 .sidebar {
 
@@ -118,11 +108,6 @@ header h3 {
 
 }
 
-
-/* =========================
-   Main
-   ========================= */
-
 .main {
 
     margin-left: 235px;
@@ -138,11 +123,6 @@ header h3 {
     margin-bottom: 25px;
 
 }
-
-
-/* =========================
-   Student Information
-   ========================= */
 
 .student-info {
 
@@ -180,16 +160,9 @@ header h3 {
 
 }
 
-
-/* =========================
-   Table
-   ========================= */
-
 .table-container {
 
     background: white;
-
-    /* border-radius: 12px; */
 
     overflow-x: auto;
 
@@ -217,10 +190,6 @@ th {
     color: white;
 }
 
-/* =========================
-   Subject Cell
-   ========================= */
-
 .subject-cell {
 
     line-height: 1.5;
@@ -230,8 +199,6 @@ th {
 .subject-code {
 
     font-weight: bold;
-
-    /* color: #1e3a8a; */
 
 }
 
@@ -252,11 +219,6 @@ th {
     font-size: 14px;
 
 }
-
-
-/* =========================
-   Scrollbar
-   ========================= */
 
 ::-webkit-scrollbar {
 
@@ -285,11 +247,6 @@ th {
     background: #475569;
 
 }
-
-
-/* =========================
-   Responsive
-   ========================= */
 
 @media (max-width: 900px) {
 
@@ -356,10 +313,6 @@ th {
     }
 
 }
-
-/* =========================
-   Student timetable print
-   ========================= */
 
 .timetable-heading-row {
     display: flex;

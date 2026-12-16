@@ -7,9 +7,7 @@ import pymysql
 from werkzeug.security import generate_password_hash
 
 
-# ---------------------------------------------------------
 # Load .env configuration (same behavior as app.py)
-# ---------------------------------------------------------
 
 def load_local_env():
     env_path = os.path.join(
@@ -76,11 +74,6 @@ def get_database_connection():
         connect_timeout=5,
         cursorclass=pymysql.cursors.DictCursor
     )
-
-
-# ---------------------------------------------------------
-# Admin account creation
-# ---------------------------------------------------------
 
 
 def main():

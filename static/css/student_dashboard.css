@@ -12,11 +12,6 @@ body {
     color: #1e293b;
 }
 
-
-/* =========================
-   Header
-   ========================= */
-
 header {
     position: fixed;
 
@@ -54,11 +49,6 @@ header h3 {
 
     font-size: 20px;
 }
-
-
-/* =========================
-   Sidebar
-   ========================= */
 
 .sidebar {
     position: fixed;
@@ -100,11 +90,6 @@ header h3 {
     font-weight: bold;
 }
 
-
-/* =========================
-   Main Content
-   ========================= */
-
 .main {
     margin-left: 235px;
 
@@ -118,11 +103,6 @@ header h3 {
 
     font-size: 32px;
 }
-
-
-/* =========================
-   Student Information
-   ========================= */
 
 .student-info {
     background: white;
@@ -155,11 +135,6 @@ header h3 {
 
     color: #0f172a;
 }
-
-
-/* =========================
-   Dashboard Cards
-   ========================= */
 
 .card-container {
     display: grid;
@@ -236,11 +211,6 @@ header h3 {
     background: #1d4ed8;
 }
 
-
-/* =========================
-   Scrollbar
-   ========================= */
-
 ::-webkit-scrollbar {
     width: 9px;
 
@@ -260,11 +230,6 @@ header h3 {
 ::-webkit-scrollbar-thumb:hover {
     background: #475569;
 }
-
-
-/* =========================
-   Responsive
-   ========================= */
 
 @media (max-width: 900px) {
 

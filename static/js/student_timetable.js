@@ -1,6 +1,3 @@
-//=========================================
-// Page Load
-//=========================================
 
 window.onload = function () {
     loadStudentTimetable();
@@ -39,9 +36,6 @@ const periodTimes = {
 
 };
 
-//=========================================
-// Load Student Timetable
-//=========================================
 
 function loadStudentTimetable() {
 
@@ -74,10 +68,6 @@ function loadStudentTimetable() {
             }
 
 
-            //=========================================
-            // Student Information
-            //=========================================
-
             document.getElementById("studentName").textContent = data.student_name || "";
 
             document.getElementById("registerNumber").textContent = data.register_number || "";
@@ -91,10 +81,6 @@ function loadStudentTimetable() {
 
             document.getElementById("semesterType").textContent = data.semester_type || "";
 
-
-            //=========================================
-            // Create Timetable
-            //=========================================
 
             let timetable = data.timetable;
 

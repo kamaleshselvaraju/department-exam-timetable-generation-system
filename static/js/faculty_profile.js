@@ -4,9 +4,6 @@ window.onload = function () {
 
 }
 
-// ===============================
-// Load Faculty Profile
-// ===============================
 
 function loadProfile() {
 

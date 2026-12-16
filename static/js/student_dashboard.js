@@ -1,6 +1,3 @@
-//=========================================
-// Student Dashboard
-//=========================================
 
 window.onload = function () {
 
@@ -9,10 +6,6 @@ window.onload = function () {
 
 };
 
-
-//=========================================
-// Load Student Details
-//=========================================
 
 function loadStudentDashboard() {
 

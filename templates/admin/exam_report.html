@@ -22,10 +22,6 @@
     </header>
 
 
-    <!-- =========================
-     Sidebar
-========================= -->
-
     <div class="sidebar">
 
         <a href="/dashboard">🏠 Dashboard</a>
@@ -52,10 +48,6 @@
     </div>
 
 
-    <!-- =========================
-     Main Content
-========================= -->
-
     <div class="main">
 
         <h1 class="screen-title">
@@ -66,48 +58,8 @@
         <br>
 
 
-        <!-- =========================
-         Report Settings
-    ========================= -->
-
-        <!-- <div class="report-settings">
-
-            <label>Report Type</label>
-
-            <select id="reportType" onchange="changeReport()">
-
-                <option value="department">
-                    Department Timetable
-                </option>
-
-                <option value="exam" selected>
-                    Exam Timetable
-                </option>
-
-            </select>
-
-            <label>Exam</label>
-
-            <select id="exam_name">
-
-                <option value="CIA TEST - I">
-                    CIA TEST - I
-                </option>
-
-                <option value="CIA TEST - II">
-                    CIA TEST - II
-                </option>
-
-                <option value="MODEL EXAMINATION">
-                    MODEL EXAMINATION
-                </option>
-
-            </select>
-
-        </div> -->
         <div class="report-settings">
 
-            <!-- Report Type -->
 
             <label>Report Type</label>
 
@@ -123,8 +75,6 @@
 
             </select>
 
-
-            <!-- Academic Year -->
 
             <label>Academic Year</label>
 
@@ -145,8 +95,6 @@
             </select>
 
 
-            <!-- Odd / Even -->
-
             <label>Semester</label>
 
             <select id="active_semester">
@@ -161,8 +109,6 @@
 
             </select>
 
-
-            <!-- Exam -->
 
             <label>Exam</label>
 
@@ -188,10 +134,6 @@
         <br>
 
 
-        <!-- =========================
-         Buttons
-    ========================= -->
-
         <button onclick="loadExamReport()">
             Generate Report
         </button>
@@ -204,16 +146,8 @@
         <br><br>
 
 
-        <!-- =========================
-         Print Area
-    ========================= -->
-
         <div id="printArea">
 
-
-            <!-- =========================
-             Exam Report Header
-        ========================= -->
 
             <div class="report-header">
 
@@ -247,10 +181,6 @@
 
             </div>
 
-
-            <!-- =========================
-             Exam Table
-        ========================= -->
 
             <table id="reportTable">
 
@@ -298,10 +228,6 @@
             <br>
             <br>
 
-
-            <!-- =========================
-             Footer
-        ========================= -->
 
             <div style="text-align:right;font-weight:bold;">
 

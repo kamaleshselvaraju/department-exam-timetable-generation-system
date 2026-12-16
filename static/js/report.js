@@ -81,13 +81,13 @@ function loadCurrentShift() {
 
 function loadSettings() {
 
+    // Set default values from Academic Settings
     fetch("/get_active_settings")
 
         .then(response => response.json())
 
         .then(settings => {
 
-            // Set default values from Academic Settings
             document.getElementById("academic_year").value =
                 settings.academic_year;
 
