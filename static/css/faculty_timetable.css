@@ -1,7 +1,3 @@
-/*=========================
-    Reset
-=========================*/
-
 * {
     margin: 0;
     padding: 0;
@@ -9,17 +5,9 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/*=========================
-    Body
-=========================*/
-
 body {
     background: white;
 }
-
-/*=========================
-    Header
-=========================*/
 
 header {
     position: fixed;
@@ -46,10 +34,6 @@ header h3 {
     font-weight: normal;
 }
 
-/*=========================
-    Sidebar
-=========================*/
-
 .sidebar {
     position: fixed;
     top: 70px;
@@ -74,10 +58,6 @@ header h3 {
     padding-left: 30px;
 }
 
-/*=========================
-    Main
-=========================*/
-
 .main {
     margin-left: 250px;
     margin-top: 90px;
@@ -88,10 +68,6 @@ header h3 {
     color: #1e3a8a;
     margin-bottom: 20px;
 }
-
-/*=========================
-    Table
-=========================*/
 table {
     width: 100%;
     border-collapse: collapse;
@@ -110,14 +86,10 @@ td {
 th {
     background: #d9d9d9;
 }
-
-/* Day Order Column */
 .day-column {
     font-weight: bold;
     background: #f2f2f2;
 }
-
-/* Subject Cell */
 .subject-cell {
     line-height: 1.7;
 }
@@ -130,10 +102,6 @@ th {
 .subject-cell p {
     margin: 4px 0;
 }
-
-/*=========================
-    Responsive
-=========================*/
 
 @media(max-width:768px) {
 
@@ -152,8 +120,8 @@ th {
 
 }
 
-
 /* Faculty timetable one-page print layout */
+
 .timetable-heading-row {
     display: flex;
     align-items: center;

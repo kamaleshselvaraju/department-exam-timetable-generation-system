@@ -13,9 +13,6 @@ body {
     color: #1e293b;
 }
 
-
-/* Header */
-
 header {
 
     position: fixed;
@@ -53,9 +50,6 @@ header h3 {
     margin: 0;
     font-size: 20px;
 }
-
-
-/* Sidebar */
 
 .sidebar {
 
@@ -101,9 +95,6 @@ header h3 {
 
 }
 
-
-/* Main */
-
 .main {
 
     margin-left: 235px;
@@ -119,9 +110,6 @@ header h3 {
     margin-bottom: 25px;
 
 }
-
-
-/* Profile */
 
 .profile-card {
 
@@ -173,9 +161,6 @@ header h3 {
 
 }
 
-
-/* Scrollbar */
-
 ::-webkit-scrollbar {
 
     width: 9px;
@@ -195,9 +180,6 @@ header h3 {
     border-radius: 10px;
 
 }
-
-
-/* Responsive */
 
 @media (max-width: 650px) {
 

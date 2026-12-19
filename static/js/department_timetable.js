@@ -31,9 +31,6 @@ window.onload = function () {
 
 };
 
-//=========================
-// Load Current Shift
-//=========================
 
 function loadCurrentShift() {
 
@@ -66,9 +63,6 @@ function loadCurrentShift() {
 
 }
 
-//=========================
-// Semester
-//=========================
 
 function loadSemester(){
 
@@ -125,19 +119,6 @@ function loadSemester(){
 
 }
 
-// //=========================
-// // Shift II Check
-// //=========================
-// function canUseShiftII(dept) {
-
-//     return dept === "BCA1" ||
-//            dept === "BCA2";
-
-// }
-
-//=========================
-// Subject
-//=========================
 
 function loadSubjects() {
 
@@ -150,16 +131,13 @@ function loadSubjects() {
     let subject =
         document.getElementById("subject");
 
-    // Clear subject dropdown
     subject.innerHTML =
         "<option value=''>Select Subject</option>";
 
-    // If department or semester is not selected
     if (department === "" || semester === "") {
         return;
     }
 
-    // fetch("/get_subject")
     return fetch("/get_subject")
 
     .then(res => res.json())
@@ -212,9 +190,6 @@ function loadSubjects() {
     });
 
 }
-//=========================
-// Faculty
-//=========================
 
 function loadFaculty() {
 
@@ -257,9 +232,6 @@ function selectSubjectFaculty() {
     }
 }
 
-//=========================
-// Room
-//=========================
 
 function loadRooms() {
 
@@ -285,9 +257,6 @@ function loadRooms() {
 
 }
 
-//=========================
-// Timetable
-//=========================
 
 const romanDays = {
     1: "I",
@@ -371,9 +340,6 @@ function loadTimetable() {
 
 }
 
-//=========================
-// Save
-//=========================
 
 function saveTimetable() {
 
@@ -426,10 +392,6 @@ function saveTimetable() {
 
 }
 
-//=========================
-// Select Timetable
-//=========================
-
 
 async function selectTimetable(
     id,
@@ -447,25 +409,19 @@ async function selectTimetable(
 
     console.log("Selected Timetable ID:", selectedId);
 
-    // Department
     document.getElementById("department").value = dept;
 
-    // Load semesters
     loadSemester();
 
-    // Semester
     document.getElementById("semester").value = sem;
 
     // Wait until subjects are loaded
     await loadSubjects();
 
-    // Day
     document.getElementById("day_order").value = day;
 
-    // Period
     document.getElementById("period_no").value = period;
 
-    // Set selected values
     document.getElementById("subject").value = subject;
 
     document.getElementById("faculty").value = faculty;
@@ -474,10 +430,6 @@ async function selectTimetable(
 
 }
 
-
-//=========================
-// Update
-//=========================
 
 function updateTimetable() {
 
@@ -561,44 +513,7 @@ function updateTimetable() {
     });
 
 }
-// //=========================
-// // Delete
-// //=========================
 
-// function deleteTimetable() {
-
-//     if (selectedId == "") {
-
-//         alert("Select timetable");
-
-//         return;
-
-//     }
-
-//     fetch("/delete_timetable/" + selectedId, {
-
-//         method: "DELETE"
-
-//     })
-
-//         .then(res => res.json())
-
-//         .then(data => {
-
-//             alert(data.message);
-
-//             loadTimetable();
-
-//             clearForm();
-
-//         });
-
-// }
-
-
-//=========================
-// Delete Timetable
-//=========================
 
 async function deleteTimetable() {
 
@@ -651,10 +566,6 @@ async function deleteTimetable() {
 }
 
 
-//=========================
-// Clear
-//=========================
-
 function clearForm() {
 
     selectedId = "";
@@ -672,9 +583,6 @@ function clearForm() {
 
 }
 
-//=========================
-// Search
-//=========================
 
 function searchTimetable() {
 

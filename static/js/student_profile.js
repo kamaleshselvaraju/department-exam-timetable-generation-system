@@ -1,6 +1,3 @@
-//=========================================
-// Page Load
-//=========================================
 
 window.onload = function () {
 
@@ -8,10 +5,6 @@ window.onload = function () {
 
 };
 
-
-//=========================================
-// Load Student Profile
-//=========================================
 
 function loadStudentProfile() {
 
@@ -44,7 +37,6 @@ function loadStudentProfile() {
                 "Semester " + data.semester;
 
 
-            // Academic settings
             fetch("/get_active_settings")
 
                 .then(response => response.json())

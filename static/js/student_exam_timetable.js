@@ -2,9 +2,6 @@ function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
 }
 
-//=========================================
-// Page Load
-//=========================================
 
 window.onload = function () {
 
@@ -13,9 +10,7 @@ window.onload = function () {
 };
 
 
-//=========================================
 // Format Date as DD/MM/YYYY
-//=========================================
 
 function formatDate(dateValue) {
 
@@ -37,10 +32,6 @@ function formatDate(dateValue) {
     return day + "/" + month + "/" + year;
 }
 
-
-//=========================================
-// Format Time
-//=========================================
 
 function formatTime(timeValue) {
 
@@ -71,10 +62,6 @@ function formatTime(timeValue) {
 }
 
 
-//=========================================
-// Load Student Exam Timetable
-//=========================================
-
 function loadStudentExamTimetable() {
 
     fetch("/get_student_exam_timetable")
@@ -86,10 +73,6 @@ function loadStudentExamTimetable() {
             console.log(data);
 
 
-            //=========================================
-            // Login Check
-            //=========================================
-
             if (!data.success) {
 
                 window.location.href =
@@ -99,10 +82,6 @@ function loadStudentExamTimetable() {
 
             }
 
-
-            //=========================================
-            // Student Information
-            //=========================================
 
             document.getElementById("studentName").textContent =
                 data.student_name;
@@ -122,10 +101,6 @@ function loadStudentExamTimetable() {
             document.getElementById("semesterType").textContent =
                 data.semester_type;
 
-
-            //=========================================
-            // Exam Data
-            //=========================================
 
             let exams =
                 data.exam_timetable;

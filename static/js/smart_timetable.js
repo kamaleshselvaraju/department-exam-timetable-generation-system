@@ -4,10 +4,6 @@ let semesterTypeValue = "";
 let generatedTimetableValue = [];
 
 
-/* =========================================================
-   PAGE INITIALIZATION
-========================================================= */
-
 document.addEventListener("DOMContentLoaded", async function () {
 
     setupButtons();
@@ -48,10 +44,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 });
 
 
-/* =========================================================
-   BUTTON SETUP
-========================================================= */
-
 function setupButtons() {
 
     const generateButton =
@@ -87,10 +79,6 @@ function setupButtons() {
 }
 
 
-/* =========================================================
-   CURRENT SHIFT
-========================================================= */
-
 async function loadCurrentShift() {
 
     const response =
@@ -122,10 +110,6 @@ async function loadCurrentShift() {
     renderEligibleClasses(eligibleClasses);
 }
 
-
-/* =========================================================
-   ACADEMIC SETTINGS
-========================================================= */
 
 async function loadAcademicSettings() {
 
@@ -163,10 +147,6 @@ async function loadAcademicSettings() {
 }
 
 
-/* =========================================================
-   ELIGIBLE CLASSES
-========================================================= */
-
 function renderEligibleClasses(classes) {
 
     const classScope =
@@ -202,10 +182,6 @@ function renderEligibleClasses(classes) {
     });
 }
 
-
-/* =========================================================
-   GENERATE
-========================================================= */
 
 async function generateSmartTimetable() {
 
@@ -330,10 +306,6 @@ async function generateSmartTimetable() {
 }
 
 
-/* =========================================================
-   REPLACE MANUAL TIMETABLE
-========================================================= */
-
 async function replaceManualTimetable() {
 
     const replaceButton =
@@ -443,10 +415,6 @@ function setReplaceButtonState(show, replaced) {
     );
 }
 
-
-/* =========================================================
-   MASTER TIMETABLE RENDERING
-========================================================= */
 
 function renderGeneratedTimetable(timetable) {
 
@@ -695,10 +663,6 @@ function renderGeneratedTimetable(timetable) {
 }
 
 
-/* =========================================================
-   PERIOD TIMES
-========================================================= */
-
 function getPeriodTimes() {
 
     if (currentShiftValue === "Shift II") {
@@ -722,10 +686,6 @@ function getPeriodTimes() {
 }
 
 
-/* =========================================================
-   STATUS
-========================================================= */
-
 function showStatus(message, type) {
 
     const statusMessage =
@@ -744,10 +704,6 @@ function showStatus(message, type) {
             : "status-message";
 }
 
-
-/* =========================================================
-   CLEAR
-========================================================= */
 
 function clearTimetable() {
 
@@ -778,10 +734,6 @@ function clearTimetable() {
     showStatus("", "");
 }
 
-
-/* =========================================================
-   HTML ESCAPE
-========================================================= */
 
 function escapeHtml(value) {
 

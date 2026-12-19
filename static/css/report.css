@@ -1,17 +1,9 @@
-/* ===========================
-   Body
-=========================== */
-
 body {
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
     background: #f4f6f9;
 }
-
-/* ===========================
-   Header
-=========================== */
 
 header {
     position: fixed;
@@ -34,10 +26,6 @@ header h3 {
     margin: 0;
 }
 
-/* ===========================
-   Sidebar
-=========================== */
-
 .sidebar {
     width: 220px;
     height: 100vh;
@@ -58,10 +46,6 @@ header h3 {
     background: #06b6d4;
 }
 
-/* ===========================
-   Main Content
-=========================== */
-
 .main {
     margin-left: 240px;
     margin-top: 100px;
@@ -71,10 +55,6 @@ header h3 {
 .main h1 {
     margin-top: 0;
 }
-
-/* ===========================
-   Buttons
-=========================== */
 
 button {
     padding: 10px 20px;
@@ -90,10 +70,6 @@ button {
 button:hover {
     background: #084298;
 }
-
-/* ===========================
-   Report Header
-=========================== */
 
 .report-header {
     text-align: center;
@@ -114,10 +90,6 @@ button:hover {
     margin-top: 15px;
     font-size: 20px;
 }
-
-/* ===========================
-   Table
-=========================== */
 
 table {
     width: 100%;
@@ -161,22 +133,12 @@ th {
     font-size: 14px;
 }
 
-
-/* =========================================
-   FINAL PRINT / REPORT FORMAT
-========================================= */
-
 @media print {
 
     @page {
         size: auto;
         margin: 10mm;
     }
-
-
-    /* =====================================
-       Hide screen-only elements
-    ===================================== */
 
     header,
     .sidebar,
@@ -186,11 +148,6 @@ th {
     button {
         display: none !important;
     }
-
-
-    /* =====================================
-       Page
-    ===================================== */
 
     html,
     body {
@@ -208,11 +165,6 @@ th {
         width: 100% !important;
     }
 
-
-    /* =====================================
-       Print Area
-    ===================================== */
-
     #printArea {
 
         display: block !important;
@@ -225,11 +177,6 @@ th {
         page-break-before: auto !important;
         page-break-after: auto !important;
     }
-
-
-    /* =====================================
-       Report Header
-    ===================================== */
 
     .report-header {
 
@@ -309,11 +256,6 @@ th {
 
         text-align: center !important;
     }
-
-
-    /* =====================================
-       Report Tables
-    ===================================== */
 
     #reportTable {
 
@@ -399,11 +341,6 @@ th {
 
         font-size: 8px !important;
     }
-
-
-    /* =====================================
-       HOD Signature Area
-    ===================================== */
 
     .report-signature {
 

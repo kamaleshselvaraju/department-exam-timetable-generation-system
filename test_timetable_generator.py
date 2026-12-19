@@ -296,7 +296,6 @@ def check_class_conflicts(timetable):
     return True
 
 
-
 def check_subject_distribution(timetable):
 
     print("\n" + "=" * 100)
@@ -538,7 +537,6 @@ def check_all_days_used(timetable):
     return all_passed
 
 
-
 def test_cross_shift_overlap_reservations():
 
     print("\n" + "=" * 100)
@@ -600,10 +598,6 @@ def main():
 
     start_time = time.monotonic()
 
-    # =========================================================
-    # ALL FIVE CLASSES
-    # Shift I supports all five classes
-    # =========================================================
 
     classes = [
         "BCA1",
@@ -614,16 +608,8 @@ def main():
     ]
 
 
-    # =========================================================
-    # ACTUAL ODD-SEMESTER SUBJECT DATA
-    # =========================================================
-
     subjects = [
 
-        # -----------------------------------------------------
-        # BCA1 - Semester 1
-        # Total = 24
-        # -----------------------------------------------------
 
         {
             "subject_id": 53,
@@ -691,11 +677,6 @@ def main():
             "faculty_name": None
         },
 
-
-        # -----------------------------------------------------
-        # BCA2 - Semester 3
-        # Total = 28
-        # -----------------------------------------------------
 
         {
             "subject_id": 59,
@@ -775,11 +756,6 @@ def main():
         },
 
 
-        # -----------------------------------------------------
-        # BCA3 - Semester 5
-        # Total = 24
-        # -----------------------------------------------------
-
         {
             "subject_id": 66,
             "class_name": "BCA3",
@@ -847,11 +823,6 @@ def main():
         },
 
 
-        # -----------------------------------------------------
-        # MCA1 - Semester 1
-        # Total = 30
-        # -----------------------------------------------------
-
         {
             "subject_id": 47,
             "class_name": "MCA1",
@@ -918,11 +889,6 @@ def main():
             "faculty_name": "Dr.K.FATHIMA BIBI"
         },
 
-
-        # -----------------------------------------------------
-        # MCA2 - Semester 3
-        # Total = 30
-        # -----------------------------------------------------
 
         {
             "subject_id": 12,
@@ -1003,10 +969,6 @@ def main():
     ]
 
 
-    # =========================================================
-    # CLASSROOM MAPPING
-    # =========================================================
-
     classroom_ids = {
         "I BCA": "I BCA",
         "II BCA": "II BCA",
@@ -1019,10 +981,6 @@ def main():
     lab_room_id = "LAB"
 
 
-    # =========================================================
-    # GENERATE
-    # =========================================================
-
     result = generate_smart_timetable(
         classes=classes,
         subjects=subjects,
@@ -1031,10 +989,6 @@ def main():
         shift="Shift I"
     )
 
-
-    # =========================================================
-    # RESULT
-    # =========================================================
 
     if not result.get("success"):
 
@@ -1067,16 +1021,8 @@ def main():
         return
 
 
-    # =========================================================
-    # PRINT TIMETABLE
-    # =========================================================
-
     print_timetable(timetable)
 
-
-    # =========================================================
-    # VALIDATION TESTS
-    # =========================================================
 
     period_test = print_subject_counts(timetable)
 
@@ -1097,10 +1043,6 @@ def main():
     project_test = test_12_period_subject()
     overlap_test = test_cross_shift_overlap_reservations()
 
-
-    # =========================================================
-    # FINAL TEST RESULT
-    # =========================================================
 
     print("\n" + "=" * 100)
     print("FINAL STEP 15 TEST RESULT")

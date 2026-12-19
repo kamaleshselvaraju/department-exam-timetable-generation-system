@@ -5,10 +5,6 @@ function escapeHtml(value) {
 let selectedId = "";
 
 
-//====================================
-// Page Load
-//====================================
-
 window.onload = function () {
 
     loadStudents();
@@ -48,9 +44,6 @@ window.onload = function () {
 
 };
 
-//====================================
-// Update Student Shift Options
-//====================================
 
 function loadSemesters(selectedSemester = "") {
     const department = document.getElementById("department").value;
@@ -78,9 +71,6 @@ function updateStudentShiftOptions() {
     shift.value = activeShift;
 }
 
-//====================================
-// Load Students
-//====================================
 
 function loadStudents() {
     fetch("/get_student")
@@ -105,9 +95,6 @@ function loadStudents() {
         .catch(error => console.error("Student Loading Error:", error));
 }
 
-//====================================
-// Save Student
-//====================================
 
 function saveStudent() {
 
@@ -189,10 +176,6 @@ function saveStudent() {
 }
 
 
-//====================================
-// Select Student
-//====================================
-
 function selectStudent(
     id,
     registerNumber,
@@ -221,21 +204,14 @@ function selectStudent(
     loadSemesters(semester);
 
 
-    // Rebuild shift options
-
     updateStudentShiftOptions();
 
-
-    // Select student's actual shift
 
     document.getElementById("shift").value =
         shift || "Shift I";
 
 }
 
-//====================================
-// Update Student
-//====================================
 
 function updateStudent() {
 
@@ -347,10 +323,6 @@ function updateStudent() {
 }
 
 
-//====================================
-// Delete Student
-//====================================
-
 function deleteStudent() {
 
     if (selectedId === "") {
@@ -396,10 +368,6 @@ function deleteStudent() {
 }
 
 
-//====================================
-// Clear Form
-//====================================
-
 function clearForm() {
 
     selectedId = "";
@@ -426,10 +394,6 @@ function clearForm() {
 
 }
 
-
-//====================================
-// Search Student
-//====================================
 
 function searchStudent() {
 
