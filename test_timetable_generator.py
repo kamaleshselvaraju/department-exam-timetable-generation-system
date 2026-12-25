@@ -619,7 +619,7 @@ def main():
             "subject_name": "TAMIL",
             "weekly_periods": 4,
             "faculty_id": 27,
-            "faculty_name": "Dr.N.PRIYA"
+            "faculty_name": "Test Faculty 27"
         },
 
         {
@@ -630,7 +630,7 @@ def main():
             "subject_name": "ENGLISH",
             "weekly_periods": 4,
             "faculty_id": 28,
-            "faculty_name": "Dr.VETRISELVI"
+            "faculty_name": "Test Faculty 28"
         },
 
         {
@@ -641,7 +641,7 @@ def main():
             "subject_name": "PROGRAMMING IN C",
             "weekly_periods": 4,
             "faculty_id": 5,
-            "faculty_name": "Dr.M.KARTHIKEYAN"
+            "faculty_name": "Test Faculty 05"
         },
 
         {
@@ -652,7 +652,7 @@ def main():
             "subject_name": "MATHEMATICS - I",
             "weekly_periods": 4,
             "faculty_id": 26,
-            "faculty_name": "Dr.K.RAJA"
+            "faculty_name": "Test Faculty 26"
         },
 
         {
@@ -663,7 +663,7 @@ def main():
             "subject_name": "HTML FUNDAMENTALS",
             "weekly_periods": 4,
             "faculty_id": 2,
-            "faculty_name": "Dr.S.HARI GANESH"
+            "faculty_name": "Test Faculty 02"
         },
 
         {
@@ -686,7 +686,7 @@ def main():
             "subject_name": "TAMIL",
             "weekly_periods": 4,
             "faculty_id": 31,
-            "faculty_name": "Dr.NANDHINI"
+            "faculty_name": "Test Faculty 31"
         },
 
         {
@@ -697,7 +697,7 @@ def main():
             "subject_name": "ENGLISH",
             "weekly_periods": 4,
             "faculty_id": 32,
-            "faculty_name": "Dr.NOBLE JABAKUMAR"
+            "faculty_name": "Test Faculty 32"
         },
 
         {
@@ -708,7 +708,7 @@ def main():
             "subject_name": "DATABASE MANAGEMENT SYSTEMS",
             "weekly_periods": 4,
             "faculty_id": 5,
-            "faculty_name": "Dr.M.KARTHIKEYAN"
+            "faculty_name": "Test Faculty 05"
         },
 
         {
@@ -719,7 +719,7 @@ def main():
             "subject_name": "COMPUTER ORGANIZATION AND ARCHITECTURE",
             "weekly_periods": 4,
             "faculty_id": 33,
-            "faculty_name": "BANUPRIYA"
+            "faculty_name": "Test Faculty 33"
         },
 
         {
@@ -730,7 +730,7 @@ def main():
             "subject_name": "PRINCIPLES OF ACCOUNTING",
             "weekly_periods": 4,
             "faculty_id": 34,
-            "faculty_name": "Dr.B.KANNAN"
+            "faculty_name": "Test Faculty 34"
         },
 
         {
@@ -741,7 +741,7 @@ def main():
             "subject_name": "INDIAN ECONOMY",
             "weekly_periods": 4,
             "faculty_id": 35,
-            "faculty_name": "Dr.PALANISAMY"
+            "faculty_name": "Test Faculty 35"
         },
 
         {
@@ -764,7 +764,7 @@ def main():
             "subject_name": "OPERATING SYSTEMS",
             "weekly_periods": 4,
             "faculty_id": 33,
-            "faculty_name": "BANUPRIYA"
+            "faculty_name": "Test Faculty 33"
         },
 
         {
@@ -775,7 +775,7 @@ def main():
             "subject_name": "JAVASCRIPT PROGRAMMING",
             "weekly_periods": 4,
             "faculty_id": 24,
-            "faculty_name": "E.FATHIMA NOVSEEN"
+            "faculty_name": "Test Faculty 24"
         },
 
         {
@@ -786,7 +786,7 @@ def main():
             "subject_name": "COMPUTER NETWORKS",
             "weekly_periods": 4,
             "faculty_id": 3,
-            "faculty_name": "Dr.K.FATHIMA BIBI"
+            "faculty_name": "Test Faculty 03"
         },
 
         {
@@ -797,7 +797,7 @@ def main():
             "subject_name": "SCRIPTING LANGUAGES LAB",
             "weekly_periods": 4,
             "faculty_id": 24,
-            "faculty_name": "E.FATHIMA NOVSEEN"
+            "faculty_name": "Test Faculty 24"
         },
 
         {
@@ -808,7 +808,7 @@ def main():
             "subject_name": "PHP PROGRAMMING",
             "weekly_periods": 4,
             "faculty_id": 24,
-            "faculty_name": "E.FATHIMA NOVSEEN"
+            "faculty_name": "Test Faculty 24"
         },
 
         {
@@ -819,7 +819,7 @@ def main():
             "subject_name": "EXPLORATORY DATA ANALYSIS",
             "weekly_periods": 4,
             "faculty_id": 38,
-            "faculty_name": "Dr.DEVI"
+            "faculty_name": "Test Faculty 38"
         },
 
 
@@ -842,7 +842,7 @@ def main():
             "subject_name": "PYTHON PROGRAMMING",
             "weekly_periods": 6,
             "faculty_id": 2,
-            "faculty_name": "Dr.S.HARI GANESH"
+            "faculty_name": "Test Faculty 02"
         },
 
         {
@@ -853,7 +853,7 @@ def main():
             "subject_name": "CYBER SECURITY",
             "weekly_periods": 5,
             "faculty_id": 4,
-            "faculty_name": "Dr.K.GOKULRAJ"
+            "faculty_name": "Test Faculty 04"
         },
 
         {
@@ -864,7 +864,7 @@ def main():
             "subject_name": "DATA STRUCTURES AND ALGORITHM",
             "weekly_periods": 5,
             "faculty_id": 3,
-            "faculty_name": "Dr.K.FATHIMA BIBI"
+            "faculty_name": "Test Faculty 03"
         },
 
         {
@@ -875,7 +875,7 @@ def main():
             "subject_name": "PYTHON PROGRAMMING LAB",
             "weekly_periods": 6,
             "faculty_id": 2,
-            "faculty_name": "Dr.S.HARI GANESH"
+            "faculty_name": "Test Faculty 02"
         },
 
         {
@@ -886,7 +886,7 @@ def main():
             "subject_name": "DATA STRUCTURES AND ALGORITHM LAB",
             "weekly_periods": 2,
             "faculty_id": 3,
-            "faculty_name": "Dr.K.FATHIMA BIBI"
+            "faculty_name": "Test Faculty 03"
         },
 
 
@@ -898,7 +898,7 @@ def main():
             "subject_name": "ADVANCED JAVA PROGRAMMING",
             "weekly_periods": 6,
             "faculty_id": 2,
-            "faculty_name": "Dr.S.HARI GANESH"
+            "faculty_name": "Test Faculty 02"
         },
 
         {
@@ -909,7 +909,7 @@ def main():
             "subject_name": "WEB TECHNOLOGY",
             "weekly_periods": 5,
             "faculty_id": 1,
-            "faculty_name": "Dr.P.S.S.GOPI"
+            "faculty_name": "Test Faculty 01"
         },
 
         {
@@ -920,7 +920,7 @@ def main():
             "subject_name": "JAVA & WEB TECHNOLOGY LAB",
             "weekly_periods": 5,
             "faculty_id": 1,
-            "faculty_name": "Dr.P.S.S.GOPI"
+            "faculty_name": "Test Faculty 01"
         },
 
         {
@@ -931,7 +931,7 @@ def main():
             "subject_name": "MACHINE LEARNING",
             "weekly_periods": 4,
             "faculty_id": 1,
-            "faculty_name": "Dr.P.S.S.GOPI"
+            "faculty_name": "Test Faculty 01"
         },
 
         {
@@ -942,7 +942,7 @@ def main():
             "subject_name": "CLOUD COMPUTING",
             "weekly_periods": 5,
             "faculty_id": 4,
-            "faculty_name": "Dr.K.GOKULRAJ"
+            "faculty_name": "Test Faculty 04"
         },
 
         {
@@ -953,7 +953,7 @@ def main():
             "subject_name": "INTERNSHIP",
             "weekly_periods": 2,
             "faculty_id": 4,
-            "faculty_name": "Dr.K.GOKULRAJ"
+            "faculty_name": "Test Faculty 04"
         },
 
         {
@@ -964,7 +964,7 @@ def main():
             "subject_name": "R PROGRAMMING LAB",
             "weekly_periods": 3,
             "faculty_id": 25,
-            "faculty_name": "Dr.B.SENTHILKUMAR"
+            "faculty_name": "Test Faculty 25"
         }
     ]
 
@@ -999,7 +999,7 @@ def main():
             result.get("message", "Unknown error")
         )
 
-        return
+        return False
 
 
     print("\nSUCCESS:")
@@ -1018,7 +1018,7 @@ def main():
 
         print("\nNo timetable entries generated.")
 
-        return
+        return False
 
 
     print_timetable(timetable)
@@ -1064,12 +1064,12 @@ def main():
 
         elapsed = time.monotonic() - start_time
         print(f"ALL TESTS PASSED - Generation/Test Time: {elapsed:.3f} seconds")
-
+        return True
 
     else:
-
         print("ONE OR MORE TESTS FAILED")
+        return False
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(0 if main() else 1)
