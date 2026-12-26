@@ -45,13 +45,16 @@ jobs:
 
       - name: Compile Python files
         run: |
-          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py database/seed_demo.py
+          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py database/seed_demo.py
 
       - name: Run timetable generator tests
         run: python test_timetable_generator.py
 
       - name: Run Flask route security tests
         run: python -m unittest -v test_app_routes.py
+
+      - name: Run input validation tests
+        run: python -m unittest -v test_validation.py
 
       - name: Check JavaScript syntax
         shell: bash
