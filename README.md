@@ -1,5 +1,7 @@
 # Department & Exam Timetable Generation System
 
+[![CI](https://github.com/kamaleshselvaraju/department-exam-timetable-generation-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kamaleshselvaraju/department-exam-timetable-generation-system/actions/workflows/ci.yml)
+
 A web-based academic timetable generation and management application built with **Python, Flask, MySQL, HTML5, CSS3, and JavaScript**. The application provides separate Admin, Faculty, and Student portals for managing department schedules, examination timetables, academic records, and timetable access.
 
 > **Portfolio demo:** The repository's demonstration setup uses synthetic faculty and student records. It does not include the developer's original college database or private credentials.
@@ -229,36 +231,60 @@ Use the Admin, Faculty, and Student demonstration accounts created for your loca
 
 ## Testing
 
-Compile the main Python files:
+The project includes automated tests for timetable generation, Flask route security, input validation, and MySQL database integration.
+
+### Python compilation
+
+Run: `py -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py test_database_integration.py database/seed_demo.py database/prepare_ci_test_db.py`
+
+### Automated test suites
+
+| Test suite | Command |
+|---|---|
+| Timetable generator | `py test_timetable_generator.py` |
+| Flask route security | `py -m unittest -v test_app_routes.py` |
+| Input validation | `py -m unittest -v test_validation.py` |
+| MySQL integration | `py -m unittest -v test_database_integration.py` |
+
+### MySQL integration test setup
+
+The integration tests require a separate, dedicated, empty MySQL database named `department_ci_test`. Never use an original project, college, or production database.
+
+Start your local MySQL server and create the dedicated empty database using phpMyAdmin or a MySQL client if it does not already exist.
+
+Run `py database/prepare_ci_test_db.py` to prepare and verify its schema. The script expects 11 tables, 11 InnoDB tables, and 9 foreign keys. It executes only CREATE TABLE statements when the database is empty. It does not execute the destructive DROP TABLE statements in `database/schema.sql`. It stops if the existing schema is incomplete or unexpected.
+
+Then run `py -m unittest -v test_database_integration.py`.
+
+The tests cover faculty, subject, classroom and student creation, faculty shift membership, and duplicate student registration rejection. They use unique synthetic records and perform targeted cleanup during normal test execution.
+
+The integration tests explicitly connect to `department_ci_test`, not the database selected by `DB_NAME`. Your existing `.env` does not need to be changed.
+
+### JavaScript syntax
+
+Node.js is required. Run this PowerShell command from the project root:
 
 ```powershell
-py -m py_compile app.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py create_admin.py database/seed_demo.py
+$jsFiles = Get-ChildItem .\static\js\*.js
+foreach ($file in $jsFiles) {
+    Write-Host "Checking $($file.Name)"
+    node --check $file.FullName
+    if ($LASTEXITCODE -ne 0) {
+        throw "JavaScript syntax check failed: $($file.Name)"
+    }
+}
+Write-Host "All $($jsFiles.Count) JavaScript files passed."
 ```
 
-Run the timetable generator test suite:
+### GitHub Actions continuous integration
 
-```powershell
-py test_timetable_generator.py
-```
-Run the Flask route and security tests:
+The workflow is defined in `.github/workflows/ci.yml`. It runs on pushes to `main` and `improve/**` branches and on pull requests targeting `main`.
 
-```powershell
-py -m unittest test_app_routes.py
-```
+GitHub Actions uses Python 3.14, MySQL 8.4, and Node.js 24. It prepares an isolated `department_ci_test` database and runs the automated test suites. It does not require your local MySQL server or `.env` file.
 
-Run the input validation test suite:
+### Demo database dry-run
 
-```powershell
-py -m unittest test_validation.py
-```
-
-Run the demo seeder's generator dry-run without connecting to MySQL:
-
-```powershell
-py .\database\seed_demo.py --database department_portfolio_demo --dry-run
-```
-
-The automated tests cover timetable generation, Flask route access control, session handling, cross-origin request protection, security headers, login input validation, identifier hashing, whole-number parsing, and exam scheduling validation. The Flask route and input validation tests run without requiring a MySQL connection. These checks do not replace full browser, MySQL integration, or production deployment testing.
+Run `py database/seed_demo.py --database department_portfolio_demo --dry-run` to execute the portfolio demo seeder's generator dry-run without connecting to MySQL.
 
 ## Security notes
 
@@ -274,41 +300,45 @@ The automated tests cover timetable generation, Flask route access control, sess
 
 ```text
 Department-Exam-Timetable-Generation-System/
-├── app.py
-├── create_admin.py
-├── timetable_generator.py
-├── test_timetable_generator.py
-├── test_app_routes.py
-├── test_validation.py
-├── requirements.txt
-├── README.md
-├── .env.example
-├── .gitignore
-├── database/
-│   ├── schema.sql
-│   └── seed_demo.py
-├── docs/
-│   └── screenshots/
-│       ├── home-page.png
-│       ├── admin-dashboard.png
-│       ├── smart-timetable-generator.png
-│       ├── faculty-dashboard.png
-│       ├── faculty-timetable.png
-│       ├── student-dashboard.png
-│       ├── student-timetable.png
-│       └── exam-timetable.png
-├── templates/
-│   ├── index.html
-│   ├── change_password.html
-│   ├── admin/
-│   ├── faculty/
-│   └── student/
-└── static/
-    ├── css/
-    ├── js/
-    └── images/
+|-- .github/
+|   `-- workflows/
+|       `-- ci.yml
+|-- app.py
+|-- create_admin.py
+|-- timetable_generator.py
+|-- test_timetable_generator.py
+|-- test_app_routes.py
+|-- test_validation.py
+|-- test_database_integration.py
+|-- requirements.txt
+|-- README.md
+|-- .env.example
+|-- .gitignore
+|-- database/
+|   |-- schema.sql
+|   |-- seed_demo.py
+|   `-- prepare_ci_test_db.py
+|-- docs/
+|   `-- screenshots/
+|       |-- home-page.png
+|       |-- admin-dashboard.png
+|       |-- smart-timetable-generator.png
+|       |-- faculty-dashboard.png
+|       |-- faculty-timetable.png
+|       |-- student-dashboard.png
+|       |-- student-timetable.png
+|       `-- exam-timetable.png
+|-- templates/
+|   |-- index.html
+|   |-- change_password.html
+|   |-- admin/
+|   |-- faculty/
+|   `-- student/
+`-- static/
+    |-- css/
+    |-- js/
+    `-- images/
 ```
-
 ## Limitations and deployment considerations
 
 This project is an academic portfolio application intended for local development and demonstration. The Flask development server is not intended for production deployment.
