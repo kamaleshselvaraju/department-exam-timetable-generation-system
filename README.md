@@ -232,7 +232,7 @@ Use the Admin, Faculty, and Student demonstration accounts created for your loca
 Compile the main Python files:
 
 ```powershell
-py -m py_compile app.py timetable_generator.py test_timetable_generator.py test_app_routes.py create_admin.py database/seed_demo.py
+py -m py_compile app.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py create_admin.py database/seed_demo.py
 ```
 
 Run the timetable generator test suite:
@@ -246,13 +246,19 @@ Run the Flask route and security tests:
 py -m unittest test_app_routes.py
 ```
 
+Run the input validation test suite:
+
+```powershell
+py -m unittest test_validation.py
+```
+
 Run the demo seeder's generator dry-run without connecting to MySQL:
 
 ```powershell
 py .\database\seed_demo.py --database department_portfolio_demo --dry-run
 ```
 
-The automated tests cover timetable-generator logic, Flask route access control, session handling, cross-origin request protection, and security headers. The Flask route tests use a database connection guard and do not require MySQL. These checks do not replace full browser, MySQL integration, or production deployment testing.
+The automated tests cover timetable generation, Flask route access control, session handling, cross-origin request protection, security headers, login input validation, identifier hashing, whole-number parsing, and exam scheduling validation. The Flask route and input validation tests run without requiring a MySQL connection. These checks do not replace full browser, MySQL integration, or production deployment testing.
 
 ## Security notes
 
@@ -273,6 +279,7 @@ Department-Exam-Timetable-Generation-System/
 ├── timetable_generator.py
 ├── test_timetable_generator.py
 ├── test_app_routes.py
+├── test_validation.py
 ├── requirements.txt
 ├── README.md
 ├── .env.example
