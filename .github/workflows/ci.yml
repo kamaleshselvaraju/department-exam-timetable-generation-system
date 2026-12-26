@@ -21,6 +21,29 @@ jobs:
     name: Python and JavaScript Checks
     runs-on: ubuntu-latest
 
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_NAME: department_ci_test
+      DB_USER: root
+      DB_PASSWORD: ci-root-password
+      FLASK_SECRET_KEY: ci-only-test-secret-not-for-production-2026
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-password
+          MYSQL_DATABASE: department_ci_test
+          MYSQL_ROOT_HOST: "%"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
@@ -45,7 +68,10 @@ jobs:
 
       - name: Compile Python files
         run: |
-          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py database/seed_demo.py
+          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py test_database_integration.py database/seed_demo.py database/prepare_ci_test_db.py
+
+      - name: Prepare isolated MySQL test database
+        run: python database/prepare_ci_test_db.py
 
       - name: Run timetable generator tests
         run: python test_timetable_generator.py
@@ -55,6 +81,9 @@ jobs:
 
       - name: Run input validation tests
         run: python -m unittest -v test_validation.py
+
+      - name: Run database integration tests
+        run: python -m unittest -v test_database_integration.py
 
       - name: Check JavaScript syntax
         shell: bash
