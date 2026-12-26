@@ -68,7 +68,7 @@ jobs:
 
       - name: Compile Python files
         run: |
-          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py test_database_integration.py test_schedule_integration.py test_session_security.py test_authentication_integration.py database/seed_demo.py database/prepare_ci_test_db.py
+          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py test_database_integration.py test_schedule_integration.py test_session_security.py test_authentication_integration.py test_role_access.py database/seed_demo.py database/prepare_ci_test_db.py
 
       - name: Prepare isolated MySQL test database
         run: python database/prepare_ci_test_db.py
@@ -93,6 +93,8 @@ jobs:
 
       - name: Run authentication and lockout integration tests
         run: python -m unittest -v test_authentication_integration.py
+      - name: Run role-based access control tests
+        run: python -m unittest -v test_role_access.py
 
       - name: Check JavaScript syntax
         shell: bash
