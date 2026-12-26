@@ -68,7 +68,7 @@ jobs:
 
       - name: Compile Python files
         run: |
-          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py test_database_integration.py test_schedule_integration.py database/seed_demo.py database/prepare_ci_test_db.py
+          python -m py_compile app.py create_admin.py timetable_generator.py test_timetable_generator.py test_app_routes.py test_validation.py test_database_integration.py test_schedule_integration.py test_session_security.py database/seed_demo.py database/prepare_ci_test_db.py
 
       - name: Prepare isolated MySQL test database
         run: python database/prepare_ci_test_db.py
@@ -87,6 +87,9 @@ jobs:
 
       - name: Run timetable and examination integration tests
         run: python -m unittest -v test_schedule_integration.py
+
+      - name: Run session lifecycle security tests
+        run: python -m unittest -v test_session_security.py
 
       - name: Check JavaScript syntax
         shell: bash
