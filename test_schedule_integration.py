@@ -96,6 +96,7 @@ class ScheduleDatabaseIntegrationTests(unittest.TestCase):
         self.admin_username = "ci_sched_admin_" + self.token.lower()
 
         self.faculty_email = None
+        self.register_number = None
         self.room_numbers = []
         self.subject_codes = []
         self.academic_setting_id = None
@@ -395,6 +396,12 @@ class ScheduleDatabaseIntegrationTests(unittest.TestCase):
                     cursor.execute(
                         "DELETE FROM academic_settings WHERE setting_id = %s",
                         (self.academic_setting_id,),
+                    )
+
+                if self.register_number:
+                    cursor.execute(
+                        "DELETE FROM student WHERE register_number = %s",
+                        (self.register_number,),
                     )
 
                 cursor.execute(
@@ -920,6 +927,275 @@ class ScheduleDatabaseIntegrationTests(unittest.TestCase):
             (payload["exam_name"],),
         )
         self.assertIsNone(persisted)
+
+    def test_non_admin_roles_cannot_access_timetable_and_exam_apis(self):
+        faculty = self.create_faculty()
+
+        connection = connect_test_database()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "UPDATE faculty SET must_change_password=0 WHERE email=%s",
+                    (self.faculty_email,),
+                )
+            connection.commit()
+        finally:
+            connection.close()
+
+        faculty = self.query_one(
+            "SELECT faculty_id, session_version FROM faculty WHERE email=%s",
+            (self.faculty_email,),
+        )
+        self.assertIsNotNone(faculty)
+
+        self.register_number = "CISCHED" + self.token
+        student_response = self.client.post(
+            "/add_student",
+            json={
+                "register_number": self.register_number,
+                "student_name": "CI Schedule Authorization Student",
+                "department": "MCA",
+                "semester": 1,
+            },
+        )
+        self.assertEqual(
+            student_response.status_code,
+            200,
+            student_response.get_data(as_text=True),
+        )
+
+        connection = connect_test_database()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "UPDATE student SET must_change_password=0 WHERE register_number=%s",
+                    (self.register_number,),
+                )
+            connection.commit()
+        finally:
+            connection.close()
+
+        student = self.query_one(
+            "SELECT student_id, session_version FROM student WHERE register_number=%s",
+            (self.register_number,),
+        )
+        self.assertIsNotNone(student)
+
+        protected_routes = [
+            ("GET", "/get_timetable", None),
+            ("POST", "/add_timetable", {}),
+            ("PUT", "/update_timetable/999999", {}),
+            ("DELETE", "/delete_timetable/999999", {}),
+            ("POST", "/generate_smart_timetable", {}),
+            ("POST", "/replace_smart_timetable", {}),
+            ("GET", "/get_exam", None),
+            ("GET", "/get_exam_subjects?department=MCA1&semester=1", None),
+            ("POST", "/add_exam", {}),
+            ("PUT", "/update_exam/999999", {}),
+            ("DELETE", "/delete_exam/999999", {}),
+        ]
+
+        role_accounts = (
+            ("faculty", faculty),
+            ("student", student),
+        )
+
+        for role, account in role_accounts:
+            with self.subTest(role=role):
+                with self.client.session_transaction() as browser_session:
+                    browser_session.clear()
+
+                    if role == "faculty":
+                        browser_session["faculty_id"] = account["faculty_id"]
+                        browser_session["faculty_session_version"] = account["session_version"]
+                    else:
+                        browser_session["student_id"] = account["student_id"]
+                        browser_session["student_session_version"] = account["session_version"]
+
+                for method, route, payload in protected_routes:
+                    with self.subTest(method=method, route=route):
+                        response = self.client.open(
+                            route,
+                            method=method,
+                            json=payload,
+                        )
+                        self.assertEqual(
+                            response.status_code,
+                            401,
+                            f"{role} must not access {method} {route}. "
+                            f"Response: {response.get_data(as_text=True)}",
+                        )
+
+    def test_timetable_and_exam_apis_require_valid_admin_shift(self):
+        protected_routes = [
+            ("GET", "/get_timetable", None, 401),
+            ("POST", "/add_timetable", {}, 401),
+            ("PUT", "/update_timetable/999999", {}, 401),
+            ("DELETE", "/delete_timetable/999999", None, 401),
+            ("POST", "/generate_smart_timetable", {}, 400),
+            ("POST", "/replace_smart_timetable", {}, 400),
+            ("GET", "/get_exam", None, 401),
+            ("GET", "/get_exam_subjects?department=MCA1&semester=1", None, 401),
+            ("POST", "/add_exam", {}, 401),
+            ("PUT", "/update_exam/999999", {}, 401),
+            ("DELETE", "/delete_exam/999999", None, 401),
+        ]
+
+        with self.client.session_transaction() as browser_session:
+            browser_session.pop("admin_shift", None)
+
+        for method, route, payload, expected_status in protected_routes:
+            with self.subTest(method=method, route=route):
+                response = self.client.open(
+                    route,
+                    method=method,
+                    json=payload,
+                )
+                self.assertEqual(
+                    response.status_code,
+                    expected_status,
+                    f"Unexpected response for {method} {route}: "
+                    f"{response.get_data(as_text=True)}",
+                )
+
+    def test_shift_one_admin_cannot_update_or_delete_shift_two_schedule_records(self):
+        # Create the target timetable and exam records in Shift II.
+        with self.client.session_transaction() as browser_session:
+            browser_session["admin_shift"] = "Shift II"
+
+        faculty = self.create_faculty()
+        room = self.create_room("2")
+
+        shift_two_subject = self.create_subject(
+            faculty_id=faculty["faculty_id"],
+            suffix="2",
+            department="BCA1",
+            semester=1,
+        )
+
+        timetable_response = self.post_timetable(
+            shift_two_subject,
+            day_order=1,
+            period_no=1,
+            faculty_id=faculty["faculty_id"],
+            room_id=room["room_id"],
+        )
+        self.assertEqual(
+            timetable_response.status_code,
+            200,
+            timetable_response.get_data(as_text=True),
+        )
+
+        timetable = self.query_one(
+            "SELECT * FROM department_timetable WHERE subject_id=%s AND shift=%s",
+            (shift_two_subject["subject_id"], "Shift II"),
+        )
+        self.assertIsNotNone(timetable)
+
+        exam_payload = self.create_exam_payload(
+            shift_two_subject,
+            faculty_id=faculty["faculty_id"],
+            room_id=room["room_id"],
+            suffix="SHIFT2",
+        )
+        exam_response = self.post_exam(exam_payload)
+        self.assertEqual(
+            exam_response.status_code,
+            201,
+            exam_response.get_data(as_text=True),
+        )
+
+        exam = self.query_one(
+            "SELECT * FROM exam_timetable WHERE exam_name=%s AND shift=%s",
+            (exam_payload["exam_name"], "Shift II"),
+        )
+        self.assertIsNotNone(exam)
+
+        # Switch the same admin to Shift I.
+        with self.client.session_transaction() as browser_session:
+            browser_session["admin_shift"] = "Shift I"
+
+        # A valid Shift I subject is needed to pass timetable payload validation.
+        shift_one_subject = self.create_subject(
+            suffix="1",
+            department="BCA1",
+            semester=1,
+        )
+
+        timetable_update_payload = {
+            "department": shift_one_subject["department"],
+            "semester": shift_one_subject["semester"],
+            "day_order": 2,
+            "period_no": 2,
+            "subject_id": shift_one_subject["subject_id"],
+            "faculty_id": None,
+            "room_id": None,
+        }
+
+        timetable_update = self.client.put(
+            f"/update_timetable/{timetable['timetable_id']}",
+            json=timetable_update_payload,
+        )
+        self.assertEqual(
+            timetable_update.status_code,
+            404,
+            timetable_update.get_data(as_text=True),
+        )
+
+        timetable_delete = self.client.delete(
+            f"/delete_timetable/{timetable['timetable_id']}"
+        )
+        self.assertEqual(
+            timetable_delete.status_code,
+            404,
+            timetable_delete.get_data(as_text=True),
+        )
+
+        # Exam update checks the target record's shift before payload validation.
+        exam_update = self.client.put(
+            f"/update_exam/{exam['exam_id']}",
+            json={},
+        )
+        self.assertEqual(
+            exam_update.status_code,
+            404,
+            exam_update.get_data(as_text=True),
+        )
+
+        exam_delete = self.client.delete(
+            f"/delete_exam/{exam['exam_id']}"
+        )
+        self.assertEqual(
+            exam_delete.status_code,
+            404,
+            exam_delete.get_data(as_text=True),
+        )
+
+        # Confirm the Shift II records still exist and retain their original values.
+        preserved_timetable = self.query_one(
+            "SELECT * FROM department_timetable WHERE timetable_id=%s",
+            (timetable["timetable_id"],),
+        )
+        self.assertIsNotNone(preserved_timetable)
+        self.assertEqual(preserved_timetable["shift"], "Shift II")
+        self.assertEqual(
+            preserved_timetable["subject_id"],
+            shift_two_subject["subject_id"],
+        )
+        self.assertEqual(preserved_timetable["day_order"], 1)
+        self.assertEqual(preserved_timetable["period_no"], 1)
+
+        preserved_exam = self.query_one(
+            "SELECT * FROM exam_timetable WHERE exam_id=%s",
+            (exam["exam_id"],),
+        )
+        self.assertIsNotNone(preserved_exam)
+        self.assertEqual(preserved_exam["shift"], "Shift II")
+        self.assertEqual(
+            preserved_exam["exam_name"],
+            exam_payload["exam_name"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
