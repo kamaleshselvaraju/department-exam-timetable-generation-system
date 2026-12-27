@@ -372,5 +372,323 @@ class DatabaseIntegrationTests(unittest.TestCase):
         )
 
 
+    def admin_crud_requests(self):
+        return [
+            ("POST", "/add_faculty"),
+            ("PUT", "/update_faculty/999999"),
+            ("DELETE", "/delete_faculty/999999"),
+            ("POST", "/add_subject"),
+            ("PUT", "/update_subject/999999"),
+            ("DELETE", "/delete_subject/999999"),
+            ("POST", "/add_room"),
+            ("PUT", "/update_room/999999"),
+            ("DELETE", "/delete_room/999999"),
+            ("POST", "/add_student"),
+            ("PUT", "/update_student/999999"),
+            ("DELETE", "/delete_student/999999"),
+        ]
+
+    def test_admin_crud_endpoints_require_active_shift(self):
+        with self.client.session_transaction() as browser_session:
+            browser_session.pop("admin_shift", None)
+
+        for method, route in self.admin_crud_requests():
+            with self.subTest(method=method, route=route):
+                response = self.client.open(
+                    route,
+                    method=method,
+                    json={},
+                )
+                self.assertEqual(
+                    response.status_code,
+                    401,
+                    f"{method} {route} should require an active admin shift.",
+                )
+
+    def test_non_admin_roles_cannot_access_admin_crud_endpoints(self):
+        self.create_faculty()
+
+        connection = connect_test_database()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "UPDATE faculty SET must_change_password=0 WHERE email=%s",
+                    (self.faculty_email,),
+                )
+            connection.commit()
+        finally:
+            connection.close()
+
+        faculty = self.query_one(
+            "SELECT faculty_id, session_version FROM faculty WHERE email=%s",
+            (self.faculty_email,),
+        )
+        self.assertIsNotNone(faculty)
+
+        self.register_number = "CI" + self.token
+        student_response = self.client.post(
+            "/add_student",
+            json={
+                "register_number": self.register_number,
+                "student_name": "CI Authorization Test Student",
+                "department": "MCA",
+                "semester": 1,
+            },
+        )
+        self.assertEqual(
+            student_response.status_code,
+            200,
+            student_response.get_data(as_text=True),
+        )
+
+        connection = connect_test_database()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "UPDATE student SET must_change_password=0 WHERE register_number=%s",
+                    (self.register_number,),
+                )
+            connection.commit()
+        finally:
+            connection.close()
+
+        student = self.query_one(
+            "SELECT student_id, session_version FROM student WHERE register_number=%s",
+            (self.register_number,),
+        )
+        self.assertIsNotNone(student)
+
+        role_accounts = (
+            ("faculty", faculty),
+            ("student", student),
+        )
+
+        for role, account in role_accounts:
+            with self.subTest(role=role):
+                with self.client.session_transaction() as browser_session:
+                    browser_session.clear()
+
+                    if role == "faculty":
+                        browser_session["faculty_id"] = account["faculty_id"]
+                        browser_session["faculty_session_version"] = account["session_version"]
+                    else:
+                        browser_session["student_id"] = account["student_id"]
+                        browser_session["student_session_version"] = account["session_version"]
+
+                for method, route in self.admin_crud_requests():
+                    with self.subTest(method=method, route=route):
+                        response = self.client.open(
+                            route,
+                            method=method,
+                            json={},
+                        )
+                        self.assertEqual(
+                            response.status_code,
+                            401,
+                            f"{role} must not access {method} {route}.",
+                        )
+
+
+    def test_shift_one_admin_cannot_update_or_delete_shift_two_records(self):
+        # Create all target records while the synthetic admin is in Shift II.
+        with self.client.session_transaction() as browser_session:
+            browser_session["admin_shift"] = "Shift II"
+
+        faculty = self.create_faculty()
+
+        self.subject_code = "S2" + self.token
+        subject_response = self.client.post(
+            "/add_subject",
+            json={
+                "subject_code": self.subject_code,
+                "subject_name": "CI Shift II Authorization Subject",
+                "department": "MCA1",
+                "semester": "1",
+                "faculty_id": faculty["faculty_id"],
+                "weekly_periods": 4,
+            },
+        )
+        self.assertEqual(
+            subject_response.status_code,
+            200,
+            subject_response.get_data(as_text=True),
+        )
+
+        subject = self.query_one(
+            "SELECT subject_id FROM subject WHERE subject_code=%s AND shift=%s",
+            (self.subject_code, "Shift II"),
+        )
+        self.assertIsNotNone(subject)
+
+        self.room_number = "R2" + self.token
+        room_response = self.client.post(
+            "/add_room",
+            json={
+                "room_number": self.room_number,
+                "room_name": "CI Shift II Authorization Room",
+                "room_type": "Classroom",
+                "capacity": 40,
+            },
+        )
+        self.assertEqual(
+            room_response.status_code,
+            200,
+            room_response.get_data(as_text=True),
+        )
+
+        room = self.query_one(
+            "SELECT room_id FROM classroom WHERE room_number=%s AND shift=%s",
+            (self.room_number, "Shift II"),
+        )
+        self.assertIsNotNone(room)
+
+        self.register_number = "ST2" + self.token
+        student_response = self.client.post(
+            "/add_student",
+            json={
+                "register_number": self.register_number,
+                "student_name": "CI Shift II Authorization Student",
+                "department": "BCA",
+                "semester": 1,
+            },
+        )
+        self.assertEqual(
+            student_response.status_code,
+            200,
+            student_response.get_data(as_text=True),
+        )
+
+        student = self.query_one(
+            "SELECT student_id FROM student WHERE register_number=%s AND shift=%s",
+            (self.register_number, "Shift II"),
+        )
+        self.assertIsNotNone(student)
+
+        # Switch the same authenticated admin to Shift I.
+        with self.client.session_transaction() as browser_session:
+            browser_session["admin_shift"] = "Shift I"
+
+        faculty_id = faculty["faculty_id"]
+        subject_id = subject["subject_id"]
+        room_id = room["room_id"]
+        student_id = student["student_id"]
+
+        attempts = [
+            (
+                "update faculty",
+                lambda: self.client.put(
+                    f"/update_faculty/{faculty_id}",
+                    json={
+                        "faculty_name": "Unauthorized Shift I Update",
+                        "department": "MCA",
+                        "designation": "Test Faculty",
+                        "email": self.faculty_email,
+                    },
+                ),
+            ),
+            (
+                "delete faculty",
+                lambda: self.client.delete(
+                    f"/delete_faculty/{faculty_id}"
+                ),
+            ),
+            (
+                "update subject",
+                lambda: self.client.put(
+                    f"/update_subject/{subject_id}",
+                    json={
+                        "subject_code": self.subject_code,
+                        "subject_name": "Unauthorized Shift I Update",
+                        "department": "MCA1",
+                        "semester": "1",
+                        "weekly_periods": 4,
+                    },
+                ),
+            ),
+            (
+                "delete subject",
+                lambda: self.client.delete(
+                    f"/delete_subject/{subject_id}"
+                ),
+            ),
+            (
+                "update classroom",
+                lambda: self.client.put(
+                    f"/update_room/{room_id}",
+                    json={
+                        "room_number": self.room_number,
+                        "room_name": "Unauthorized Shift I Update",
+                        "room_type": "Classroom",
+                        "capacity": 40,
+                    },
+                ),
+            ),
+            (
+                "delete classroom",
+                lambda: self.client.delete(
+                    f"/delete_room/{room_id}"
+                ),
+            ),
+            (
+                "update student",
+                lambda: self.client.put(
+                    f"/update_student/{student_id}",
+                    json={
+                        "register_number": self.register_number,
+                        "student_name": "Unauthorized Shift I Update",
+                        "department": "BCA",
+                        "semester": 1,
+                    },
+                ),
+            ),
+            (
+                "delete student",
+                lambda: self.client.delete(
+                    f"/delete_student/{student_id}"
+                ),
+            ),
+        ]
+
+        for operation, make_request in attempts:
+            with self.subTest(operation=operation):
+                response = make_request()
+                self.assertEqual(
+                    response.status_code,
+                    404,
+                    f"{operation} should not access a Shift II record "
+                    f"from Shift I. Response: {response.get_data(as_text=True)}",
+                )
+
+        # Verify every original Shift II record still exists.
+        faculty_membership = self.query_one(
+            """
+            SELECT faculty_id
+            FROM faculty_shift
+            WHERE faculty_id=%s AND shift='Shift II'
+            """,
+            (faculty_id,),
+        )
+        self.assertIsNotNone(faculty_membership)
+
+        self.assertIsNotNone(
+            self.query_one(
+                "SELECT subject_id FROM subject WHERE subject_id=%s AND shift='Shift II'",
+                (subject_id,),
+            )
+        )
+        self.assertIsNotNone(
+            self.query_one(
+                "SELECT room_id FROM classroom WHERE room_id=%s AND shift='Shift II'",
+                (room_id,),
+            )
+        )
+        self.assertIsNotNone(
+            self.query_one(
+                "SELECT student_id FROM student WHERE student_id=%s AND shift='Shift II'",
+                (student_id,),
+            )
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
